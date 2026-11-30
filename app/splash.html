@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CYAgent 启动中</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #04101c url("splash-bg.jpg") center / cover no-repeat;
+    color: #eaf6ff;
+    user-select: none;
+    -webkit-app-region: drag;
+  }
+  /* 底部加载区：压在光网格上，不遮标题 */
+  .foot {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 14px 26px 16px;
+    background: linear-gradient(to top, rgba(3, 12, 22, 0.88), rgba(3, 12, 22, 0));
+  }
+  .bar {
+    height: 3px;
+    background: rgba(120, 200, 255, 0.18);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 42%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #59d8ff, #a8f0ff);
+    box-shadow: 0 0 10px rgba(89, 216, 255, 0.8);
+    animation: slide 1.15s ease-in-out infinite;
+  }
+  @keyframes slide {
+    0% { margin-left: -45%; }
+    100% { margin-left: 105%; }
+  }
+  #lines {
+    font-size: 12px;
+    line-height: 1.85;
+    color: #9fd8f2;
+    min-height: 44px;
+    text-shadow: 0 0 8px rgba(89, 216, 255, 0.35);
+  }
+  #lines .ok { color: #7dffc4; }
+  #lines .cur { color: #eaf6ff; }
+</style>
+</head>
+<body>
+  <div class="foot">
+    <div class="bar"><i></i></div>
+    <div id="lines"></div>
+  </div>
+  <script>
+    // 主进程通过 executeJavaScript 调用
+    window.__splashTitle = function () { /* 设计图自带标题，忽略 */ };
+    window.__splash = function (msg) {
+      var el = document.getElementById('lines');
+      var cur = el.querySelector('.cur');
+      if (cur) {
+        cur.className = 'ok';
+        cur.textContent = '✓ ' + (cur.getAttribute('data-m') || '');
+      }
+      if (msg) {
+        var d = document.createElement('div');
+        d.className = 'cur';
+        d.setAttribute('data-m', msg);
+        d.textContent = '… ' + msg;
+        el.appendChild(d);
+        while (el.children.length > 3) el.removeChild(el.firstChild);
+      }
+    };
+    window.__splashDone = function () {
+      var el = document.getElementById('lines');
+      var cur = el.querySelector('.cur');
+      if (cur) {
+        cur.className = 'ok';
+        cur.textContent = '✓ ' + (cur.getAttribute('data-m') || '');
+      }
+    };
+  </script>
+</body>
+</html>

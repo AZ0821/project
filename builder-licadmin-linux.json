@@ -1,0 +1,46 @@
+{
+  "appId": "com.cyagent.licadmin",
+  "productName": "CYAgent CDKey管理器",
+  "artifactName": "CYAgent-CDKey管理器-${version}-linux-${arch}.${ext}",
+  "extraMetadata": {
+    "main": "main-licadmin.js",
+    "name": "cyagent-licadmin",
+    "productName": "CYAgent CDKey管理器"
+  },
+  "directories": {
+    "output": "dist-linux"
+  },
+  "files": [
+    "main-licadmin.js",
+    "preload-licadmin.js",
+    "license-engine.js",
+    "icon.png",
+    "commands/**/*",
+    "app/lic-admin.html",
+    "app/lic-admin.js",
+    "app/styles.css",
+    "node_modules/**/*"
+  ],
+  "asarUnpack": [
+    "app/monaco/**",
+    "python-embed/**"
+  ],
+  "linux": {
+    "target": [
+      {
+        "target": "dir",
+        "arch": [
+          "arm64"
+        ]
+      }
+    ],
+    "icon": "app/robot-happy.png",
+    "category": "Development",
+    "maintainer": "CYAgent",
+    "synopsis": "CYAgent CDKey 管理平台"
+  },
+  "electronLanguages": [
+    "zh-CN",
+    "en-US"
+  ]
+}

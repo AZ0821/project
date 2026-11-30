@@ -1,0 +1,10 @@
+﻿python-docx
+openpyxl
+python-pptx
+rapidocr-onnxruntime
+opencv-python-headless
+numpy
+pymupdf
+ddddocr
+onnxruntime
+Pillow

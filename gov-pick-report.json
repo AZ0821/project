@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "totalTests": 0,
+    "successTests": 0,
+    "accurateTests": 0,
+    "waitedTests": 0,
+    "successRate": "0%",
+    "accuracyRate": "0%",
+    "waitedRate": "0%",
+    "stabilityRate": "0%"
+  },
+  "byType": [],
+  "bySite": []
+}

@@ -1,0 +1,53 @@
+{
+  "appId": "com.cyagent.editor",
+  "productName": "CYAgent流程编辑器",
+  "artifactName": "CYAgent-流程编辑器-${version}-linux-${arch}.${ext}",
+  "extraMetadata": {
+    "main": "main.js",
+    "name": "cyagent-editor",
+    "productName": "CYAgent流程编辑器"
+  },
+  "directories": {
+    "output": "dist-linux"
+  },
+  "files": [
+    "main.js",
+    "preload.js",
+    "pick-preload.js",
+    "pick-overlay.html",
+    "browser-win-pick.html",
+    "icon.png",
+    "*.js",
+    "commands/**/*",
+    "app/**/*",
+    "vehicle-data/**/*",
+    "python-embed/*.py",
+    "python-embed/Lib/**/*",
+    "requirements.txt",
+    "node_modules/**/*"
+  ],
+  "asarUnpack": [
+    "app/monaco/**",
+    "python-embed/**",
+    "app/monaco/**",
+    "python-embed/**"
+  ],
+  "linux": {
+    "target": [
+      {
+        "target": "dir",
+        "arch": [
+          "arm64"
+        ]
+      }
+    ],
+    "icon": "app/robot-happy.png",
+    "category": "Development",
+    "maintainer": "CYAgent",
+    "synopsis": "CYAgent 流程自动化编辑器"
+  },
+  "electronLanguages": [
+    "zh-CN",
+    "en-US"
+  ]
+}

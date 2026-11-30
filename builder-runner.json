@@ -1,0 +1,95 @@
+{
+  "appId": "com.flowcraft.rpa.runner",
+  "productName": "CYAgent 流程执行器",
+  "artifactName": "CYAgent-流程执行器-Portable-${version}.exe",
+  "extraMetadata": {
+    "main": "main-runner.js",
+    "name": "cyagent-flow-runner",
+    "productName": "CYAgent 流程执行器"
+  },
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main.js",
+    "main-runner.js",
+    "preload.js",
+    "pick-preload.js",
+    "pick-overlay.html",
+    "browser-win-pick.html",
+    "icon.png",
+    "icon.ico",
+    "excel-engine.js",
+    "excel-app-engine.js",
+    "db-engine.js",
+    "mail-engine.js",
+    "pdf-engine.js",
+    "sys-engine.js",
+    "image-engine.js",
+    "vehicle-local-engine.js",
+    "measure-engine.js",
+    "ocr-local-engine.js",
+    "ocr-local-engine.js",
+    "desk-engine.js",
+    "ext-engine.js",
+    "ext-bridge.js",
+    "ext-crx.js",
+    "ext-pkg.js",
+    "pick-config.js",
+    "license-engine.js",
+    "agent-client.js",
+    "captcha-engine.js",
+    "dict-engine.js",
+    "help.html",
+    "file-engine.js",
+    "ai-flow-engine.js",
+    "main-licadmin.js",
+    "preload-licadmin.js",
+    "browser-ext/**/*",
+    "browser-ext-gecko/**/*",
+    "java-bridge/**/*",
+    "im-engine.js",
+    "ocr-vendor.js",
+    "dialog-engine.js",
+    "robot-engine.js",
+    "robot/**/*",
+    "llm-engine.js",
+    "imgmatch-engine.js",
+    "diff-core.js",
+    "ocr-history.js",
+    "word-engine.js",
+    "word-app-engine.js",
+    "ppt-app-engine.js",
+    "secret.js",
+    "sql-store.js",
+    "tender-nlp-engine.js",
+    "ax-picker.js",
+    "commands/**/*",
+    "app/**/*",
+    "ddddocr-engine.js",
+    "ddddocr-bridge.py"
+  ],
+  "asarUnpack": [
+    "app/monaco/**",
+    "browser-ext/**"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "icon.ico",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "CYAgent-流程执行器-Portable-${version}.exe"
+  },
+  "electronLanguages": [
+    "zh-CN",
+    "en-US"
+  ]
+}

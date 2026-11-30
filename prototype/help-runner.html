@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><title>CYAgent 流程执行器 · 帮助</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,"Microsoft YaHei",sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.7}
+a{color:#58a6ff;text-decoration:none}.wrapper{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#161b22;border-right:1px solid #30363d;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;padding:16px 0}
+.main{margin-left:240px;flex:1;padding:28px 36px;max-width:860px}
+.sidebar h1{font-size:15px;padding:0 16px 12px;border-bottom:1px solid #30363d;color:#f0f6fc}
+.nav-item{display:block;padding:8px 16px;font-size:13px}.nav-item:hover{background:#21262d;text-decoration:none}
+.page-header h1{font-size:24px;color:#f0f6fc;margin-bottom:6px}.page-header p{color:#8b949e}
+.cat-section{margin-bottom:32px}.cat-section h2{font-size:18px;color:#f0f6fc;margin:18px 0 10px;padding-top:14px;border-top:2px solid #30363d}
+.cmd-detail{color:#c9d1d9;font-size:14px;line-height:1.8;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<aside class="sidebar">
+  <h1>📋 执行器帮助 v1.12.204</h1>
+  <nav><a href="#rs-0" class="nav-item">📋 概述</a>
+<a href="#rs-1" class="nav-item">📥 任务管理</a>
+<a href="#rs-2" class="nav-item">⏰ 定时调度</a>
+<a href="#rs-3" class="nav-item">🎬 执行录制</a>
+<a href="#rs-4" class="nav-item">📊 运行日志</a>
+<a href="#rs-5" class="nav-item">⚙ 系统设置</a>
+<a href="#rs-6" class="nav-item">🔑 授权激活</a>
+<a href="#rs-7" class="nav-item">🖥 界面操作</a>
+</nav>
+</aside>
+<main class="main">
+  <div class="page-header">
+    <h1>CYAgent 流程执行器 · 帮助文档</h1>
+    <p>流程执行器的完整使用说明（独立于编辑器）</p>
+  </div>
+
+<div class="cat-section" id="rs-0">
+  <h2>📋 概述</h2>
+  <div class="cmd-detail">CYAgent 流程执行器是独立于编辑器的自动化执行程序，用于无人值守运行已编排的 RPA 流程。执行器与编辑器完全独立，可单独安装、单独运行，两者之间不直接调用。执行器通过「导入流程」功能将编辑器保存的 .cya.json 流程文件加载到本地任务库，导入后流程文件复制到执行器自己的数据目录，与编辑器文件夹完全脱钩。</div>
+</div>
+<div class="cat-section" id="rs-1">
+  <h2>📥 任务管理</h2>
+  <div class="cmd-detail">任务管理是执行器的核心功能。左侧任务列表显示所有已导入的流程任务，支持搜索过滤和分组管理。每个任务显示名称、状态（就绪/运行中/已完成/失败）、最后运行时间和下次计划时间。任务操作包括：「▶ 立即运行」手动触发执行、「📋 编辑任务」配置定时计划、「🗑 删除任务」移出任务库、「📁 打开文件夹」查看任务文件。任务执行时实时显示进度条和运行日志，完成或失败后发送系统通知。</div>
+</div>
+<div class="cat-section" id="rs-2">
+  <h2>⏰ 定时调度</h2>
+  <div class="cmd-detail">定时调度支持多种周期类型：「每天」指定执行时刻（如每天 08:00）、「每周」指定星期几和时刻、「每月」指定日期和时刻、「固定日期」指定一次性执行时间、「节假日跳过」选项。调度基于 APScheduler 实现，支持多个任务同时调度。修改调度配置后即时生效，无需重启。调度历史记录最近 100 次执行结果（成功/失败/耗时），支持导出 CSV。错过调度时间（如电脑关机）默认跳过不补偿，可开启「错过后补偿」选项在下次启动时补执行。</div>
+</div>
+<div class="cat-section" id="rs-3">
+  <h2>🎬 执行录制</h2>
+  <div class="cmd-detail">执行录制功能可录制执行器屏幕操作，生成 MP4 视频文件用于审计和问题排查。录制可配置分辨率（720p/1080p）、帧率（15/24/30fps）和录制区域（全屏/指定窗口）。录制文件按「任务名_日期.mp4」命名存储在本地视频目录。录制列表显示所有已录制视频（名称/时长/大小/时间），支持播放预览和批量删除。录制开关在任务执行前手动开启，可配置「失败时自动停止录制」和「成功后自动删除」选项。</div>
+</div>
+<div class="cat-section" id="rs-4">
+  <h2>📊 运行日志</h2>
+  <div class="cmd-detail">运行日志记录每次流程执行的详细信息，包括每个命令的执行时间、耗时、输入参数和输出结果。日志按任务和日期分文件存储，支持全文搜索和级别过滤（INFO/WARN/ERROR）。日志保留策略可配置（按天数/按大小），默认保留 30 天。日志面板支持实时滚动和导出 TXT 文件。错误日志自动高亮显示，方便快速定位问题。调试模式下日志包含完整的变量快照和调用栈信息。</div>
+</div>
+<div class="cat-section" id="rs-5">
+  <h2>⚙ 系统设置</h2>
+  <div class="cmd-detail">系统设置包括：「启动设置」（开机自启/最小化启动/关闭到托盘）、「通知设置」（成功通知/失败通知/通知声音）、「浏览器设置」（默认浏览器/无头模式/超时时间）、「路径设置」（流程文件目录/日志目录/视频目录）、「资源限制」（最大并发数/内存上限/超时时间）。所有设置持久化保存到本地配置文件，修改后即时生效。</div>
+</div>
+<div class="cat-section" id="rs-6">
+  <h2>🔑 授权激活</h2>
+  <div class="cmd-detail">执行器需要 CDKey 激活才能使用。启动时自动检测授权状态：已注册则静默通过无提示；未注册则弹出注册对话框要求输入 CDKey。激活流程：从 CDKey 管理器获取 EX- 前缀的执行器专用激活码 → 复制到注册对话框 → 点击激活。激活信息绑定当前电脑硬盘序列号，不可反激活。同一 CDKey 只能在一台电脑上激活。未激活状态下关闭注册对话框会提示「立即注册/退出程序」，选择退出则不允许使用。</div>
+</div>
+<div class="cat-section" id="rs-7">
+  <h2>🖥 界面操作</h2>
+  <div class="cmd-detail">执行器主界面分为三栏：左侧任务列表、中间任务详情/日志区、右侧属性/设置面板。顶部工具栏包含：新建导入、全部运行、停止全部、设置、帮助等按钮。底部状态栏显示当前运行任务数、内存占用、版本号。界面支持深色/浅色主题切换（独立于编辑器主题）。窗口大小和位置记忆保存。支持最小化到系统托盘，托盘右键菜单提供快速操作（显示主窗口/暂停调度/退出）。</div>
+</div>
+</main>
+</div>
+</body></html>

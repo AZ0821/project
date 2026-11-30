@@ -1,0 +1,21 @@
+import { chromium } from "playwright";
+import { pathToFileURL } from "url";
+
+const b = await chromium.launch({ headless: true });
+const p = await b.newPage();
+p.on("pageerror", (e) => console.log("ERR", e.message));
+await p.goto(pathToFileURL("D:/1234/prototype/index.html").href);
+await p.waitForTimeout(800);
+await p.locator(".fnode.type-activity").first().dblclick();
+await p.waitForTimeout(400);
+const n = await p.locator(".step-item").count();
+console.log("steps", n);
+const names = await p.locator(".step-item .step-name").allInnerTexts();
+console.log("names", names);
+const idx = names.findIndex((x) => x.includes("写日志") || x.includes("日志"));
+await p.locator(".step-item").nth(idx >= 0 ? idx : n - 1).click();
+await p.waitForTimeout(300);
+console.log("labels", await p.locator("#prop-body label").allInnerTexts());
+console.log("msg count", await p.locator("[data-msg]").count());
+console.log("preview", await p.locator("[data-msg-preview]").count());
+await b.close();

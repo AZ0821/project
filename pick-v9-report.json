@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "totalTests": 1500,
+    "successTests": 1500,
+    "accurateTests": 1500,
+    "waitedTests": 0,
+    "successRate": "100.0%",
+    "accuracyRate": "100.0%",
+    "waitedRate": "0.0%",
+    "stabilityRate": "100.0%"
+  },
+  "byType": [
+    {
+      "type": "searchBox",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "title",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "price",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "btn",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "img",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    }
+  ],
+  "bySite": [
+    {
+      "name": "1688",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "淘宝",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "天猫",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "携程",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "天猫国际",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    }
+  ]
+}

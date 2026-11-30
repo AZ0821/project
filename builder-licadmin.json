@@ -1,0 +1,52 @@
+{
+  "appId": "com.cyagent.licadmin",
+  "productName": "CYAgent CDKey管理器",
+  "artifactName": "CYAgent-CDKey管理器-Portable-${version}.exe",
+  "extraMetadata": {
+    "main": "main-licadmin.js",
+    "name": "cyagent-licadmin",
+    "productName": "CYAgent CDKey管理器"
+  },
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main-licadmin.js",
+    "preload-licadmin.js",
+    "license-engine.js",
+    "icon.png",
+    "icon.ico",
+    "tender-nlp-engine.js",
+    "ax-picker.js",
+    "commands/**/*",
+    "app/**/*",
+    "diff-core.js",
+    "vehicle-local-engine.js",
+    "measure-engine.js",
+    "ocr-local-engine.js",
+    "ocr-local-engine.js",
+    "ddddocr-engine.js",
+    "ddddocr-bridge.py",
+    "robot/"
+  ],
+  "asarUnpack": [],
+  "win": {
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "icon.ico",
+    "signAndEditExecutable": false
+  },
+  "portable": {
+    "artifactName": "CYAgent-CDKey管理器-Portable-${version}.exe"
+  },
+  "electronLanguages": [
+    "zh-CN",
+    "en-US"
+  ]
+}

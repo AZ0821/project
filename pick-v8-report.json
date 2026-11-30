@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "totalTests": 1800,
+    "successTests": 1800,
+    "accurateTests": 1740,
+    "waitedTests": 0,
+    "successRate": "100.0%",
+    "accuracyRate": "96.7%",
+    "waitedRate": "0.0%",
+    "stabilityRate": "100.0%"
+  },
+  "byType": [
+    {
+      "type": "searchBox",
+      "total": 360,
+      "success": 360,
+      "accurate": 300,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "83.3%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "title",
+      "total": 360,
+      "success": 360,
+      "accurate": 360,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "price",
+      "total": 360,
+      "success": 360,
+      "accurate": 360,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "btn",
+      "total": 360,
+      "success": 360,
+      "accurate": 360,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    },
+    {
+      "type": "img",
+      "total": 360,
+      "success": 360,
+      "accurate": 360,
+      "waited": 0,
+      "rate": "100.0%",
+      "accuracy": "100.0%",
+      "waitedRate": "0.0%"
+    }
+  ],
+  "bySite": [
+    {
+      "name": "1688",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "淘宝",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "天猫",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "携程",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "网易严选",
+      "total": 300,
+      "success": 300,
+      "accurate": 240,
+      "rate": "100.0%",
+      "accuracy": "80.0%"
+    },
+    {
+      "name": "天猫国际",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    }
+  ]
+}

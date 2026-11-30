@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYAgent CDKey 管理器</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { margin: 0; padding: 0; background: var(--bg, #10141c); color: var(--text, #e6edf3); }
+    #ka-root { min-height: 100vh; }
+    #ka-root .sw-panel { max-width: 860px; margin: 0 auto; border-radius: 0; border: none; min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="ka-root"></div>
+  <script src="key-admin.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (window.KeyAdmin && window.KeyAdmin.open) window.KeyAdmin.open({ standalone: true, rootId: "ka-root" });
+    });
+  </script>
+</body>
+</html>

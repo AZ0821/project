@@ -1,0 +1,11 @@
+node_modules/
+dist-linux/
+*.log
+*.tgz
+*.tar.gz
+*.png
+*.jpg
+__pycache__/
+.DS_Store
+*.swp
+*.bak

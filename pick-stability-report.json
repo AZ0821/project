@@ -1,0 +1,212 @@
+{
+  "timestamp": "2026-11-06T12:17:04.158Z",
+  "summary": {
+    "totalTests": 7200,
+    "successTests": 4500,
+    "successRate": "62.5%",
+    "stabilityRate": "100.0%",
+    "avgElapsed": "1ms"
+  },
+  "bySite": [
+    {
+      "name": "淘宝",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "3ms"
+    },
+    {
+      "name": "天猫",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "3ms"
+    },
+    {
+      "name": "苏宁易购",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "当当网",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "携程",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "网易严选",
+      "total": 300,
+      "success": 300,
+      "rate": "100.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "1688",
+      "total": 300,
+      "success": 240,
+      "rate": "80.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "京东",
+      "total": 300,
+      "success": 240,
+      "rate": "80.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "唯品会",
+      "total": 300,
+      "success": 240,
+      "rate": "80.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "华为商城",
+      "total": 300,
+      "success": 240,
+      "rate": "80.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "京东国际",
+      "total": 300,
+      "success": 240,
+      "rate": "80.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "饿了么",
+      "total": 300,
+      "success": 180,
+      "rate": "60.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "小米商城",
+      "total": 300,
+      "success": 180,
+      "rate": "60.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "天猫国际",
+      "total": 300,
+      "success": 180,
+      "rate": "60.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "闲鱼",
+      "total": 300,
+      "success": 180,
+      "rate": "60.0%",
+      "avgElapsed": "2ms"
+    },
+    {
+      "name": "拼多多",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "小红书",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "美团",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "去哪儿",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "得物",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "2ms"
+    },
+    {
+      "name": "视频号",
+      "total": 300,
+      "success": 120,
+      "rate": "40.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "亚马逊",
+      "total": 300,
+      "success": 60,
+      "rate": "20.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "抖音电商",
+      "total": 300,
+      "success": 0,
+      "rate": "0.0%",
+      "avgElapsed": "1ms"
+    },
+    {
+      "name": "快手电商",
+      "total": 300,
+      "success": 0,
+      "rate": "0.0%",
+      "avgElapsed": "1ms"
+    }
+  ],
+  "byType": [
+    {
+      "type": "img",
+      "total": 1440,
+      "success": 1260,
+      "rate": "87.5%"
+    },
+    {
+      "type": "title",
+      "total": 1440,
+      "success": 1200,
+      "rate": "83.3%"
+    },
+    {
+      "type": "btn",
+      "total": 1440,
+      "success": 1020,
+      "rate": "70.8%"
+    },
+    {
+      "type": "searchBox",
+      "total": 1440,
+      "success": 540,
+      "rate": "37.5%"
+    },
+    {
+      "type": "price",
+      "total": 1440,
+      "success": 480,
+      "rate": "33.3%"
+    }
+  ]
+}

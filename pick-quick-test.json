@@ -1,0 +1,2702 @@
+[
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 8
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 4
+  },
+  {
+    "site": "京东",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "京东",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 397
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 76
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 11
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 5
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 3
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 3
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 4
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "淘宝",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 5
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "淘宝",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 3
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 3
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "苏宁易购",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 4
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 3
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "searchBox",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 2
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 1
+  },
+  {
+    "site": "当当网",
+    "type": "img",
+    "success": true,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 4
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "小米商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 241
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 40
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 13
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 17
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 11
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 4
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 5
+  },
+  {
+    "site": "华为商城",
+    "type": "searchBox",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 5
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 4
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "title",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "price",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 2
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "btn",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 3
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 0
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  },
+  {
+    "site": "华为商城",
+    "type": "img",
+    "success": false,
+    "elapsed": 1
+  }
+]

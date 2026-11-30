@@ -1,0 +1,94 @@
+{
+  "name": "flowcraft-rpa",
+  "productName": "CYAgent流程编辑器",
+  "version": "1.12.641",
+  "description": "CYAgent Flow Editor - Two-layer flow canvas and activity editor",
+  "main": "main.js",
+  "author": "CYAgent",
+  "license": "MIT",
+  "scripts": {
+    "sync": "node sync-app.js",
+    "prestart": "node sync-app.js",
+    "start": "electron .",
+    "predist": "node sync-app.js",
+    "dist": "electron-builder --win portable nsis",
+    "dist:portable": "electron-builder --win portable",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win dir",
+    "selftest": "node sync-app.js && electron selftest.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.10",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "docx": "^9.8.1",
+    "exceljs": "^4.4.0",
+    "imapflow": "^2.2.1",
+    "mailparser": "^3.9.33",
+    "mammoth": "^1.13.0",
+    "mssql": "^12.7.2",
+    "mysql2": "^3.24.5",
+    "node-sqlite3-wasm": "^0.8.60",
+    "nodemailer": "^10.0.13",
+    "oracledb": "^7.0.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.3.289",
+    "pg": "^8.23.1",
+    "playwright": "^1.65.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.flowcraft.rpa",
+    "productName": "CYAgent流程编辑器",
+    "artifactName": "CYAgent-Setup-${version}.exe",
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "app/monaco/**",
+      "browser-ext/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CYAgent流程编辑器",
+      "artifactName": "CYAgent-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "CYAgent-Portable-${version}.exe"
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "asar": false
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "oracledb@7.0.1": true
+  }
+}

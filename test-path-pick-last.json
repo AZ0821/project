@@ -1,0 +1,51 @@
+{
+  "pass": 0,
+  "total": 9,
+  "results": [
+    {
+      "name": "插入 file.copy",
+      "pass": false,
+      "detail": "{\"ok\":false,\"why\":\"no addStep API\",\"keys\":[\"summarizeStep\"]}"
+    },
+    {
+      "name": "选中步骤",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: state is not defined\"}"
+    },
+    {
+      "name": "file.copy src/dst 挂 📂",
+      "pass": false,
+      "detail": "{\"ok\":false,\"why\":\"no propBody\",\"ids\":[\"breadcrumb\",\"btn-new\",\"btn-open\",\"btn-validate\",\"btn-save\",\"btn-save-as\",\"btn-ver\",\"btn-hist\",\"btn-theme\",\"btn-debug\",\"btn-run\",\"hist-drawer\",\"hist-close\",\"hist-list\",\"theme-menu\",\"debug-bar\",\"debug-b"
+    },
+    {
+      "name": "pdf.merge paths 多路径按钮",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: addStepToBlock is not defined\"}"
+    },
+    {
+      "name": "data.json path 不挂 📂",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: addStepToBlock is not defined\"}"
+    },
+    {
+      "name": "src=open dst=save 模式",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: state is not defined\"}"
+    },
+    {
+      "name": "ui.screenshot path=save",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: addStepToBlock is not defined\"}"
+    },
+    {
+      "name": "file.list path=dir",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: addStepToBlock is not defined\"}"
+    },
+    {
+      "name": "browser.upload path 挂/timeout 不挂",
+      "pass": false,
+      "detail": "{\"ok\":false,\"err\":\"ReferenceError: addStepToBlock is not defined\"}"
+    }
+  ]
+}

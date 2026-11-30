@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYAgent流程编辑器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ══════════════════════════════════════════════════════════
+       顶栏
+  ══════════════════════════════════════════════════════════ -->
+  <header class="topbar">
+    
+
+    
+
+    <div class="topbar-actions" id="topbar-actions">
+      <button class="btn ghost topbar-hideable" id="btn-undo-l1" title="撤销 (Ctrl+Z)">← 撤销</button>
+      <button class="btn ghost topbar-hideable" id="btn-redo-l1" title="恢复 (Ctrl+Y)">→ 恢复</button>
+      <button class="btn ghost topbar-hideable" id="btn-new" title="新建流程">新建</button>
+      <button class="btn ghost topbar-hideable" id="btn-open" title="打开流程文件">打开</button>
+      <button class="btn ghost topbar-hideable" id="btn-rename" title="重命名流程">✏️ 重命名</button>
+      <button class="btn ghost topbar-hideable" id="btn-save" title="保存到文件 (Ctrl+S)">保存</button>
+      <button class="btn ghost topbar-hideable" id="btn-save-as" title="另存为新文件">另存为</button>
+      <button class="btn ghost topbar-hideable" id="btn-publish" title="发布为 .cyy 文件（可在执行器中运行）">📦 发布</button>
+      
+      
+      <button class="btn ghost topbar-hideable" id="btn-theme" title="切换配色">配色</button>
+      <button class="btn ghost topbar-hideable" id="btn-browser-cfg" title="浏览器设置（无头默认）">🌐 设置</button>
+      <button class="btn ghost topbar-hideable" id="btn-robot" title="执行机器人提示开关">🤖 提示</button>
+      <span class="debug-sep"></span>
+      <button class="btn primary" id="btn-run" title="运行 (F5)">▶ 运行</button>
+      <button class="btn ghost" id="btn-debug" title="调试 (F5)">🐞 调试</button>
+      
+      
+    
+      <span class="debug-sep"></span>
+      
+      </div>
+  </header>
+
+  <!-- 历史流程抽屉 -->
+  <div class="hist-drawer hidden" id="hist-drawer">
+    <div class="hist-card">
+      <div class="hist-head">
+        <strong>历史流程</strong>
+        <button class="btn sm ghost" id="hist-close">✕</button>
+      </div>
+      <div class="hist-list" id="hist-list"></div>
+    </div>
+    <span style="margin:0 8px;width:1px;height:20px;background:var(--border);flex-shrink:0"></span>
+      
+      
+    
+  </div>
+
+  <!-- 主题菜单 -->
+  <div class="theme-menu hidden" id="theme-menu">
+    <div class="theme-item" data-theme="light">⬜ 浅色</div>
+    <div class="theme-item" data-theme="default">🌙 深色（当前）</div>
+    <div class="theme-item" data-theme="dark">⬛ 黑色</div>
+    <div class="theme-item" data-theme="red">🟥 红色</div>
+    <div class="theme-item" data-theme="blue">🟦 蓝色</div>
+    <div class="theme-item" data-theme="green">🟩 绿色</div>
+  </div>
+
+  <!-- 调试工具条（跨两层显示） -->
+  <div class="topbar-layer2 hidden" id="topbar-layer2">
+    <button class="btn ghost" id="btn-back" title="返回主流程">← 主流程</button>
+    <div class="editor-title">
+      <span class="muted">业务处理：</span>
+      <strong id="activity-name">未命名</strong>
+      <input class="inline-edit hidden" id="activity-name-input" />
+    </div>
+    <span class="debug-sep"></span>
+    <button class="btn primary" id="btn-run-2" title="运行 (F5)">▶ 运行</button>
+    <button class="btn ghost" id="btn-debug-2" title="调试 (F5)">🐞 调试</button>
+    <button class="btn ghost" id="btn-run-selected" title="运行选中步骤">▶ 运行选中</button>
+    <span class="debug-sep"></span>
+    <span class="debug-badge" id="debug-badge">IDLE</span>
+    <span class="debug-status-text" id="debug-status-text">就绪</span>
+    <div class="dbg-dropdown" id="dbg-dropdown" style="position:relative;display:inline-block">
+      <button class="btn sm ghost" id="dbg-dropdown-btn" title="调试控制">🐞 调试控制 ▾</button>
+      <div id="dbg-dropdown-menu" style="display:none;position:absolute;top:100%;left:0;z-index:9999;background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:8px;min-width:160px;box-shadow:0 4px 16px rgba(0,0,0,0.3)">
+        <button class="btn sm" id="dbg-continue" disabled style="width:100%;margin:2px 0">▶ 继续</button>
+        <button class="btn sm" id="dbg-step" disabled style="width:100%;margin:2px 0">⤼ 单步</button>
+        <button class="btn sm" id="dbg-into" disabled style="width:100%;margin:2px 0">⤻ 进入</button>
+        <button class="btn sm" id="dbg-stop" disabled style="width:100%;margin:2px 0">■ 停止</button>
+        <button class="btn sm ghost" id="dbg-clear-bp" style="width:100%;margin:2px 0">清除断点</button>
+        <div style="margin:4px 0"><select id="dbg-speed" style="width:100%"><option value="fast">快速</option><option value="normal" selected>标准</option><option value="slow">慢速</option></select></div>
+      </div>
+    </div>
+    <span style="flex:1"></span>
+    <button class="btn ghost" id="btn-save-flow" title="保存流程">💾 保存</button>
+    <button class="btn sm ghost" id="btn-undo-flow" title="撤销">← 撤销</button>
+    <button class="btn sm ghost" id="btn-redo-flow" title="恢复">→ 恢复</button>
+    <button class="btn ghost" id="btn-ai-flow" title="AI 流程编排（自然语言生成步骤）">🤖 AI编排</button>
+    
+    <div class="mode-toggle" id="mode-toggle"><button class="mode-btn active" data-mode="visual">可视化</button><button class="mode-btn" data-mode="code">源代码</button></div>
+  </div>
+
+    <!-- debug-bar removed: controls merged into topbar-layer2 -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       第一层：主流程画布
+  ══════════════════════════════════════════════════════════ -->
+  <main class="layer layer-main" id="layer-main">
+    <div class="main-grid" id="main-grid">
+      <!-- 左：流程块库 -->
+      <aside class="block-palette" id="panel-main-left">
+        <!-- 上半部分：流程块库 -->
+        <div class="panel-title">流程块库</div>
+        <div class="block-list" style="flex:0 0 auto">
+          <div class="block-chip type-start" draggable="true" data-type="start">
+            <span class="chip-icon">◉</span><span>开始</span>
+          </div>
+          <div class="block-chip type-decision" draggable="true" data-type="decision">
+            <span class="chip-icon">◇</span><span>判断</span>
+          </div>
+          <div class="block-chip type-loop" draggable="true" data-type="loop">
+            <span class="chip-icon">⟲</span><span>循环</span>
+          </div>
+          <div class="block-chip type-activity" draggable="true" data-type="activity">
+            <span class="chip-icon">▣</span><span>业务处理</span>
+          </div>
+          <div class="block-chip type-fnblock" draggable="true" data-type="fnblock">
+            <span class="chip-icon">📌</span><span>函数块</span>
+          </div>
+          <div class="block-chip type-end" draggable="true" data-type="end">
+            <span class="chip-icon">◎</span><span>结束</span>
+          </div>
+        </div>
+
+        <div class="palette-hint" style="margin-top:auto;padding:10px 12px;font-size:11px;color:var(--text-muted)">拖块到画布<br>双击「业务处理」进入第二层</div>
+      </aside>
+      <div class="gutter" id="main-gutter-left" title="拖拽调整宽度 · 双击恢复默认"></div>
+
+      <!-- 中：画布 -->
+      <div class="canvas-wrap" id="main-canvas-wrap">
+        <svg class="edge-layer" id="main-edges"></svg>
+        <div class="node-layer" id="main-nodes"></div>
+        <div class="canvas-empty" id="main-empty"></div>
+        <div class="canvas-zoom-indicator" id="canvas-zoom-indicator">100%</div>
+      </div>
+      <div class="gutter" id="main-gutter-right" title="拖拽调整宽度 · 双击恢复默认"></div>
+
+      <!-- 右：属性 / 日志 -->
+      <aside class="prop-panel" id="main-props">
+        <div class="panel-tabs" id="main-right-tabs">
+          <button class="panel-tab active" data-tab="main-props">属性</button>
+          <button class="panel-tab" data-tab="main-vars">变量</button>
+          <button class="panel-tab" data-tab="main-log">日志 <span class="log-badge" id="main-log-badge">0</span></button>
+        </div>
+        <div class="panel-body" id="main-props-body">
+          <div class="muted">选中画布中的块以编辑属性</div>
+        </div>
+        <div class="panel-body hidden" id="main-vars-body">
+          <div id="main-vars-content"></div>
+        </div>
+        <div class="panel-body hidden" id="main-log-body">
+          <div class="log-toolbar">
+            <input type="search" id="main-log-filter" placeholder="搜索日志…" />
+            <select id="main-log-level">
+              <option value="all">全部级别</option>
+              <option value="step">步骤</option>
+              <option value="info">信息</option>
+              <option value="debug">调试</option>
+              <option value="warn">警告</option>
+              <option value="error">错误</option>
+              <option value="ok">完成</option>
+            </select>
+            <button class="btn sm ghost" id="main-log-clear">清空</button>
+            <button class="btn sm ghost" id="main-log-autoscroll">↓</button>
+          </div>
+          <div class="log-list" id="main-log-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       第二层：业务处理编辑器
+  ══════════════════════════════════════════════════════════ -->
+  <main class="layer layer-editor hidden" id="layer-editor">
+    
+
+    <div class="editor-grid" id="editor-grid">
+      <!-- 左：命令组件库 -->
+      <aside class="cmd-lib" id="panel-left">
+        <div class="panel-title" style="display:flex;align-items:center;gap:8px">命令组件库<select id="cmd-group-sel" style="flex:1;padding:3px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg);color:var(--text);font-size:11px"><option value="all">📋 全部</option><option value="auto">🤖 自动化</option><option value="office">📊 办公</option><option value="net">🌐 网络</option><option value="vision">👁 图像识别</option><option value="vehicle">🚗 车辆图像</option><option value="llm">🧠 大模型</option><option value="sys">⚙ 系统</option><option value="bid">📋 招投标</option><option value="ext">🧩 扩展</option></select></div>
+        <div class="cmd-search">
+          <input type="search" id="cmd-search" placeholder="搜索命令…" />
+          <button class="btn sm ghost" id="btn-ext-mgr" title="扩展组件管理（Python / Node / PowerShell）">⚙ 扩展</button>
+          <button class="btn sm ghost" id="btn-ext-install" title="浏览器扩展管理（CYAgent 浏览器桥 安装/状态）">🔌 浏览器桥</button>
+          <button class="btn sm ghost" id="btn-el-lib" title="元素库">📁 元素库</button>
+          <button class="btn sm ghost" id="btn-llm-lib" title="大模型库">🧠 大模型库</button>
+        </div>
+        <div class="cmd-groups hidden" id="cmd-groups"><span class="cg active" data-g="all">全部</span><span class="cg" data-g="auto">自动化</span><span class="cg" data-g="office">办公</span><span class="cg" data-g="net">网络</span><span class="cg" data-g="vision">图像识别</span><span class="cg" data-g="vehicle">车辆图像</span><span class="cg" data-g="llm">大模型</span><span class="cg" data-g="sys">系统</span><span class="cg" data-g="bid">招投标</span><span class="cg" data-g="ext">扩展</span></div>
+        <div id="vision-cfg-bar" class="hidden" style="padding:4px 8px">
+          <button class="btn sm ghost" id="btn-ocr-api" title="识别接口配置（百度OCR / 崇宇OCR 自定义 API）" style="width:100%">⚙ 识别接口配置</button>
+        </div>
+                <div id="llm-cfg-bar" class="hidden" style="padding:4px 8px">
+          <button class="btn sm ghost" id="btn-llm-api" title="模型接口配置（OpenAI 兼容 / 自定义 JSONPath）" style="width:100%">⚙ 模型接口</button>
+        </div>
+        <div class="cmd-list" id="cmd-list"></div>
+      </aside>
+      <div class="gutter" id="gutter-left" title="拖拽调整宽度 · 双击恢复默认"></div>
+
+      <!-- 中：双模式画布 -->
+      <section class="editor-center">
+        <!-- 可视化 -->
+        <div class="visual-canvas" id="visual-canvas">
+          <div class="visual-empty" id="visual-empty">
+            <p>从左侧拖入命令，或双击命令库快速插入</p>
+          </div>
+          <div class="step-list" id="step-list"></div>
+        </div>
+
+        <!-- 源代码（Monaco） -->
+        <div class="code-canvas hidden" id="code-canvas">
+          <div class="code-editor">
+            <div id="monaco-container" class="monaco-container"></div>
+            <div class="monaco-loading" id="monaco-loading">
+              <div class="spinner"></div>
+              <span>正在加载 Monaco 编辑器…</span>
+            </div>
+          </div>
+          <div class="code-status" id="code-status">
+            <span class="status-dot ok" id="code-status-dot"></span>
+            <span id="code-status-text">已与可视化同步</span>
+            <span class="code-status-hint">Ctrl+Space 补全 · 悬停查看命令文档</span>
+          </div>
+        </div>
+      </section>
+      <div class="gutter" id="gutter-right" title="拖拽调整宽度 · 双击恢复默认"></div>
+
+      <!-- 右：属性 / 变量 / 运行日志 -->
+      <aside class="prop-panel">
+        <div class="panel-tabs" id="right-tabs">
+          <button class="panel-tab active" data-tab="props">属性</button>
+          <button class="panel-tab" data-tab="vars">变量</button>
+          <button class="panel-tab" data-tab="log">日志 <span class="log-badge" id="log-badge">0</span></button>
+        </div>
+        <div class="panel-body" id="prop-body">
+          <div class="muted">选中步骤以编辑命令参数</div>
+        </div>
+        <div class="panel-body hidden" id="vars-body">
+          <div class="var-static-head">流程变量（设计时 · 命令放入即生成）</div>
+          <div class="var-static" id="var-static"></div>
+          <div class="log-toolbar">
+            <input type="search" id="vars-filter" placeholder="筛选变量…" />
+            <button class="btn sm ghost" id="vars-clear">清空</button>
+          </div>
+          <div class="var-static-head">运行时值（调试后）</div>
+          <div class="var-list" id="var-list">
+            <div class="muted" style="padding:12px;text-align:center">调试运行后显示变量</div>
+          </div>
+        </div>
+        <div class="panel-body hidden" id="log-body">
+          <div class="log-toolbar">
+            <input type="search" id="log-filter" placeholder="搜索日志…" />
+            <select id="log-level" title="级别过滤">
+              <option value="all">全部级别</option>
+              <option value="step">步骤</option>
+              <option value="info">信息</option>
+              <option value="debug">调试</option>
+              <option value="warn">警告</option>
+              <option value="error">错误</option>
+              <option value="ok">完成</option>
+            </select>
+            <button class="btn sm ghost" id="log-clear">清空</button>
+            <button class="btn sm ghost" id="log-autoscroll" title="自动滚动">↓</button>
+          </div>
+          <div class="log-list" id="log-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- 状态栏 -->
+  <footer class="statusbar">
+    <div id="status-left">就绪</div>
+    <div id="status-right">
+      <span id="agent-online-status" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;transition:background .2s" title="管理平台在线凭证状态">🔗 未连接</span>
+      <span id="browser-bind-status" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;transition:background .2s" title="点击管理浏览器绑定">🌐 未绑定</span>
+      <span id="status-sync">AST · rev 0</span>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <!-- 元素库选择器（1.12.180） -->
+  <div class="modal hidden" id="el-lib-modal">
+    <div class="modal-card" style="width:min(1200px,95vw);max-height:85vh;display:flex;flex-direction:column">
+      <div class="modal-title" style="display:flex;align-items:center;gap:8px">
+        📚 元素库
+        <span class="muted" id="el-lib-stats" style="font-size:11px;font-weight:400"></span>
+        <span style="flex:1"></span>
+        <button class="btn sm ghost" id="el-lib-close">✕</button>
+      </div>
+      <div class="modal-body" style="padding:12px;flex:1;overflow:hidden;display:flex;flex-direction:column">
+        <!-- 分组 Tab -->
+        <div id="el-lib-groups" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px"></div>
+        <!-- 搜索 + 操作 -->
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <input type="search" id="el-lib-search" placeholder="搜索名称/备注/URL/选择器…" style="flex:1;padding:5px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:12px" />
+          <button class="btn sm ghost" id="el-lib-filter-pinned" title="只看置顶">⭐</button>
+          <button class="btn sm ghost" id="el-lib-filter-common" title="最常用">🔥</button>
+          <button class="btn sm ghost" id="el-lib-pick" title="实时拾取新元素">🖐 拾取</button>
+        </div>
+        <!-- 左右分栏 -->
+        <div style="display:flex;gap:10px;flex:1;min-height:0;overflow:hidden">
+          <!-- 左栏：元素列表 -->
+          <div style="width:340px;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;overflow:hidden">
+            <div id="el-lib-list" style="flex:1;overflow-y:auto"></div>
+            <div id="el-lib-empty" class="muted" style="text-align:center;padding:30px;display:none">元素库为空</div>
+          </div>
+          <!-- 右栏：预览 -->
+          <div id="el-lib-preview-panel" style="flex:2;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-y:auto;min-height:600px">
+            <div id="el-lib-preview-placeholder" class="muted" style="text-align:center;padding:40px 10px">← 点击左栏元素查看预览</div>
+            <div id="el-lib-preview-detail" style="display:none">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                <span style="font-size:16px">🔍</span>
+                <span id="el-lib-preview-name" style="font-size:14px;font-weight:700"></span>
+                <span id="el-lib-preview-tag" style="font-size:10px;padding:2px 8px;border-radius:8px;background:var(--accent);color:#fff"></span>
+              </div>
+              <div id="el-lib-preview-screenshot" style="width:100%;min-height:500px;max-height:800px;border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg);margin-bottom:10px">
+                <span class="muted" style="font-size:11px">暂无截图</span>
+              </div>
+              <div id="el-lib-preview-body" style="font-size:11px;font-family:monospace;line-height:1.7"></div>
+            <div id="el-lib-preview-actions"></div>
+              <button class="btn sm primary" id="el-lib-preview-edit" style="margin-top:12px;width:100%">✏️ 编辑元素</button>
+            </div>
+          </div>
+        </div>
+        <!-- 底部操作栏 -->
+        <div style="display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--border);padding-top:8px">
+          <button class="btn sm ghost" id="el-lib-select-all">全选</button>
+          <button class="btn sm ghost" id="el-lib-select-none">取消</button>
+          <button class="btn sm ghost" id="el-lib-batch-group">归组</button>
+          <button class="btn sm ghost" id="el-lib-batch-delete">删除选中</button>
+          <span style="flex:1"></span>
+          <button class="btn sm ghost" data-el-lib-sort="name">名称</button>
+          <button class="btn sm ghost" data-el-lib-sort="time">时间</button>
+          <button class="btn sm ghost" data-el-lib-sort="count">使用</button>
+          <span id="el-lib-count" class="muted" style="font-size:11px;margin:0 4px"></span>
+          <button class="btn sm ghost" id="el-lib-validate">✓ 验证</button>
+          <button class="btn sm ghost" id="el-lib-auto-group">自动归组</button>
+          <span style="width:8px"></span>
+          <button class="btn sm ghost" id="el-lib-import">📥 导入</button>
+          <button class="btn sm ghost" id="el-lib-export">📤 导出</button>
+          <button class="btn sm" data-el-lib-ok>确认选择</button>
+          <button class="btn sm ghost" data-el-lib-cancel>取消</button>
+        </div>
+      </div>
+    </div>
+    <!-- 编辑弹窗（1.12.186）-->
+    <div class="modal hidden" id="el-lib-edit" style="z-index:2100">
+      <div class="modal-card" style="width:720px;max-height:88vh;display:flex;flex-direction:column">
+        <div class="modal-title" style="display:flex;align-items:center">
+          ✏️ 编辑元素
+          <span style="flex:1"></span>
+          <button class="btn sm ghost" id="el-lib-edit-close">✕</button>
+        </div>
+        <!-- Tab 栏 -->
+        <div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:10px">
+          <button class="btn sm" id="el-edit-tab-preview" style="border-radius:6px 6px 0 0;border-bottom:2px solid var(--accent);font-weight:700">目标预览</button>
+          <button class="btn sm ghost" id="el-edit-tab-features" style="border-radius:6px 6px 0 0">特征筛选器（支持通配符*）</button>
+        </div>
+        <div class="modal-body" style="padding:12px;flex:1;overflow-y:auto">
+          <!-- Tab 1: 目标预览 -->
+          <div id="el-edit-panel-preview">
+            <div id="el-edit-screenshot" style="width:100%;max-height:320px;border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--bg);margin-bottom:10px">
+              <span class="muted" style="font-size:11px">暂无截图</span>
+            </div>
+            <div id="el-edit-preview-name" style="font-size:13px;font-weight:700;margin-bottom:6px"></div>
+            <div id="el-edit-preview-info" style="font-size:11px;font-family:monospace;line-height:1.7;color:var(--text-2)"></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <div style="flex:1">
+                <label style="font-size:11px;font-weight:600">名称</label>
+                <input id="el-edit-name" style="width:100%;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:12px" />
+              </div>
+              <div style="flex:1">
+                <label style="font-size:11px;font-weight:600">备注</label>
+                <input id="el-edit-notes" style="width:100%;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font-size:12px" />
+              </div>
+            </div>
+          </div>
+          <!-- Tab 2: 特征筛选器 -->
+          <div id="el-edit-panel-features" style="display:none">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+              <span style="font-size:12px;font-weight:600">特征筛选器</span>
+              <span class="muted" style="font-size:10px">（支持通配符 * ? [abc]）</span>
+              <span style="flex:1"></span>
+              <button class="btn sm ghost" id="el-edit-wildcard-help" style="font-size:10px">❓ 通配符说明</button>
+            </div>
+            <div id="el-edit-wildcard-detail" style="display:none;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:11px;line-height:1.6;margin-bottom:8px">
+              <code>*</code>=任意字符 &nbsp; <code>?</code>=单个字符 &nbsp; <code>[abc]</code>=任一字符 &nbsp; <code>[a-z]</code>=范围 &nbsp; <code>[!abc]</code>=排除<br/>
+              例：<code>user*</code>→user_01/username &nbsp; <code>.btn-??</code>→btn-ok &nbsp; <code>[!0-9]</code>→非数字
+            </div>
+            <div style="border:1px solid var(--border);border-radius:6px;overflow:hidden">
+              <div style="display:flex;background:var(--bg-panel);font-size:11px;font-weight:600;padding:4px 8px;gap:6px;border-bottom:1px solid var(--border)">
+                <div style="width:32px;text-align:center">启用</div>
+                <div style="width:50px">类型</div>
+                <div style="flex:1">属性名称</div>
+                <div style="flex:2">属性值（支持通配符）</div>
+                <div style="width:28px"></div>
+              </div>
+              <div id="el-edit-features" style="max-height:180px;overflow-y:auto"></div>
+            </div>
+            <button class="btn sm ghost" id="el-edit-add-feature" style="margin-top:4px;font-size:11px">＋ 添加特征</button>
+            <!-- 属性筛选结果 -->
+            <div style="margin-top:10px">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px">属性筛选结果</div>
+              <div id="el-edit-filter-result" style="border:1px solid var(--border);border-radius:6px;padding:8px;font-family:monospace;font-size:11px;min-height:40px;max-height:80px;overflow-y:auto;color:var(--text-2)">—</div>
+            </div>
+          </div>
+          <!-- 操作按钮 -->
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn sm primary" id="el-edit-save" style="flex:1">💾 保存</button>
+            <button class="btn sm ghost" id="el-edit-cancel" style="flex:1">取消</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- 归组选择小弹窗 -->
+    <div class="modal hidden" id="el-lib-group-picker" style="z-index:2100">
+      <div class="modal-card" style="width:300px">
+        <div class="modal-title">移至分组</div>
+        <div class="modal-body" id="el-lib-group-picker-body" style="padding:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 函数块契约编辑器（1.12.192） -->
+  
+
+  <!-- 快捷键帮助 -->
+  <div class="modal hidden" id="help-modal">
+    <div class="modal-card">
+      <div class="modal-title">快捷键 <button class="btn sm ghost" id="help-close">✕</button></div>
+      <div class="modal-body">
+        <table class="key-table">
+          <tr><td><kbd>F5</kbd></td><td>调试启动 / 继续</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>F5</kbd></td><td>停止调试</td></tr>
+          <tr><td><kbd>F10</kbd></td><td>单步（无会话则单步启动）</td></tr>
+          <tr><td><kbd>F11</kbd></td><td>单步进入业务处理</td></tr>
+          <tr><td><kbd>F7</kbd></td><td>切换可视化 / 源代码</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>保存 / 导出工程</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td><td>Monaco 代码补全</td></tr>
+          <tr><td><kbd>Delete</kbd></td><td>删除主流程选中块</td></tr>
+          <tr><td><kbd>?</kbd></td><td>打开本帮助</td></tr>
+        </table>
+        <p class="muted" style="margin-top:12px">
+          断点：可视化步骤左侧圆点 / Monaco 行首槽位 / 主流程块左上角圆点。
+          调试中结构编辑会锁定，变量页可监视运行时值。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="commands.js"></script>
+  <script src="element-model.js"></script>
+  <script src="element-library.js"></script>
+  <script src="element-picker.js"></script>
+  <script src="element-editor.js"></script>
+  <script src="scrape-wizard.js"></script>
+  <script src="cond-engine.js"></script>
+  <script src="cond-builder.js"></script>
+  <script src="excel-cell-picker.js"></script>
+  <script src="excel-fx-builder.js"></script>
+  <script src="db-connect.js"></script>
+  <script src="sql-history.js"></script>
+  <script src="db-browser.js"></script>
+  <script src="sql-runner.js"></script>
+  <script src="debug.js"></script>
+  <script src="monaco-editor.js"></script>
+  <script src="ext-manager.js"></script>
+  <script src="ocr-api-manager.js"></script>
+  <script src="llm-api-manager.js"></script>
+  <script src="ext-install-manager.js"></script>
+  <script src="license-ui.js"></script>
+  <script src="agent-config-ui.js"></script>
+  <script src="ai-flow.js"></script>
+  <script src="ai-validator.js"></script>
+  <script src="browser-pick-manager.js"></script>
+  <script src="image-identify.js"></script>
+  <script src="llm-lib-manager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

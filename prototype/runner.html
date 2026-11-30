@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYAgent 执行器</title>
+  <style>
+    :root, [data-theme="default"] {
+      --bg: #0f1419; --bg-soft: #161b22; --bg-panel: #1c2128; --bg-hover: #262c36;
+      --border: #30363d; --border-soft: #21262d;
+      --text: #e6edf3; --text-muted: #8b949e; --text-dim: #6e7681;
+      --accent: #2f81f7; --accent-soft: rgba(47,129,247,.15);
+      --ok: #3fb950; --warn: #d29922; --err: #f85149;
+    }
+    [data-theme="light"] {
+      --bg: #f5f7fa; --bg-soft: #eef1f5; --bg-panel: #ffffff; --bg-hover: #e8edf3;
+      --border: #d0d7de; --border-soft: #e6ebf0;
+      --text: #1f2328; --text-muted: #656d76; --text-dim: #8c959f;
+      --accent: #2f81f7; --accent-soft: rgba(47,129,247,.15);
+      --ok: #1a7f37; --warn: #9a6700; --err: #cf222e;
+    }
+    [data-theme="dark"] {
+      --bg: #000000; --bg-soft: #0a0a0a; --bg-panel: #121212; --bg-hover: #1e1e1e;
+      --border: #2a2a2a; --border-soft: #1a1a1a;
+      --text: #e6edf3; --text-muted: #9aa0a6; --text-dim: #6b7280;
+    }
+    [data-theme="red"] {
+      --bg: #1a0a0a; --bg-soft: #241010; --bg-panel: #2a1212; --bg-hover: #3a1a1a;
+      --border: #5c2a2a; --border-soft: #3a1818;
+      --text: #ffe6e6; --text-muted: #d99a9a; --text-dim: #b07070;
+      --accent: #e5534b; --accent-soft: rgba(229,83,75,.15);
+    }
+    [data-theme="blue"] {
+      --bg: #0a1220; --bg-soft: #0e1828; --bg-panel: #122038; --bg-hover: #1a2c48;
+      --border: #2a4060; --border-soft: #1a2c48;
+      --text: #dce8ff; --text-muted: #8ab0e0; --text-dim: #5a80b0;
+    }
+    [data-theme="green"] {
+      --bg: #0a1810; --bg-soft: #0e2016; --bg-panel: #12281c; --bg-hover: #1a3828;
+      --border: #2a5040; --border-soft: #1a3828;
+      --text: #d8ffe8; --text-muted: #8ac8a8; --text-dim: #5a9878;
+    }
+    /* 浅色主题微调：表格/卡片/弹窗白底 */
+    [data-theme="light"] th { background: var(--bg-soft); }
+    [data-theme="light"] td { background: var(--bg-panel); }
+    [data-theme="light"] tr:hover td { background: var(--bg-hover); }
+    [data-theme="light"] .modal { background: var(--bg-panel); }
+    [data-theme="light"] .queue-item { background: var(--bg-panel); }
+    /* 配色菜单 */
+    .theme-wrap { position: relative; }
+    .theme-menu {
+      position: absolute; right: 0; top: 34px; z-index: 300;
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px; min-width: 130px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+    }
+    .theme-menu.hidden { display: none; }
+    .theme-item {
+      padding: 7px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; color: var(--text);
+    }
+    .theme-item:hover { background: var(--bg-hover); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg); color: var(--text);
+      font: 13px/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+    header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      width: 28px; height: 28px; border-radius: 6px; flex: none;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: grid; place-items: center; font-weight: 700; font-size: 11px;
+    }
+    .title { font-size: 15px; font-weight: 600; }
+    .sub { color: var(--text-muted); font-size: 12px; }
+    .spacer { flex: 1; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    }
+    .btn:hover { background: var(--bg-hover); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.1); }
+    .btn.sm { padding: 3px 8px; font-size: 11px; }
+    .btn.danger { color: var(--err); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    main { display: flex; height: calc(100% - 49px); }
+    nav {
+      width: 132px; flex: none; background: var(--bg-soft);
+      border-right: 1px solid var(--border); padding: 10px 8px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    nav .nav-item {
+      padding: 8px 10px; border-radius: 6px; cursor: pointer; color: var(--text-muted);
+      font-size: 12px; user-select: none;
+    }
+    nav .nav-item:hover { background: var(--bg-hover); color: var(--text); }
+    nav .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    section.panel { flex: 1; display: none; flex-direction: column; overflow: hidden; }
+    section.panel.show { display: flex; }
+    .panel-head {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border-soft);
+    }
+    .panel-head h2 { font-size: 13px; font-weight: 600; }
+    .panel-body { flex: 1; overflow: auto; padding: 12px 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    th { color: var(--text-muted); font-weight: 500; position: sticky; top: 0; background: var(--bg); }
+    tr:hover td { background: var(--bg-hover); }
+    .tag {
+      display: inline-block; padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; background: var(--bg-hover); color: var(--text-muted);
+    }
+    .tag.ok { background: rgba(63,185,80,.15); color: var(--ok); }
+    .tag.warn { background: rgba(210,153,34,.15); color: var(--warn); }
+    .tag.err { background: rgba(248,81,73,.15); color: var(--err); }
+    .tag.accent { background: var(--accent-soft); color: var(--accent); }
+    .empty {
+      padding: 32px; text-align: center; color: var(--text-dim); font-size: 12px;
+    }
+    .batch-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 8px 10px; margin-bottom: 8px;
+      background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 8px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .batch-bar label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .queue-panel {
+      margin-bottom: 10px; padding: 10px;
+      background: var(--bg-panel); border: 1px solid var(--accent);
+      border-radius: 8px;
+    }
+    .queue-panel.hidden { display: none; }
+    .queue-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .queue-progress {
+      flex: 1; height: 8px; background: var(--bg-soft);
+      border-radius: 999px; overflow: hidden;
+    }
+    .queue-progress-bar {
+      height: 100%; width: 0; background: var(--accent);
+      border-radius: 999px; transition: width .3s;
+    }
+    .queue-list { display: flex; flex-direction: column; gap: 4px; max-height: 180px; overflow: auto; }
+    .queue-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 4px 8px; border-radius: 6px; background: var(--bg-soft);
+      font-size: 12px;
+    }
+    .queue-item .q-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .queue-item .q-status { font-size: 11px; }
+    .queue-item.running { border: 1px solid var(--accent); }
+    .queue-item.done .q-status { color: var(--ok); }
+    .queue-item.failed .q-status { color: var(--err); }
+    .queue-item.pending .q-status { color: var(--text-dim); }
+    .ocr-text-preview {
+      padding: 10px; background: var(--bg-soft); border: 1px solid var(--border-soft);
+      border-radius: 8px; font-size: 12px; line-height: 1.6;
+      max-height: 160px; overflow: auto; white-space: pre-wrap;
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    /* 模态 */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(0,0,0,.55);
+      display: none; align-items: center; justify-content: center; z-index: 50;
+    }
+    .modal-mask.show { display: flex; }
+    .modal {
+      width: 560px; max-width: 92vw; max-height: 86vh; overflow: auto;
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+    }
+    /* 流程组编辑：宽体 + 可拖拽改大小（1.12.102——旧 560px 显示不开流程名） */
+    #grp-mask .modal {
+      width: 780px; min-width: 560px; min-height: 320px;
+      resize: both;
+    }
+    .modal h3 { font-size: 14px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .field input[type=text], .field input[type=time], .field input[type=date],
+    .field input[type=number], .field select, .field textarea {
+      width: 100%; padding: 7px 9px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 12px;
+    }
+    .field .hint { font-size: 11px; color: var(--text-dim); margin-top: 3px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .checks label {
+      display: flex; align-items: center; gap: 4px; cursor: pointer;
+      padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .checks label.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    /* 日志 */
+    .log {
+      font: 12px/1.6 Consolas, "Courier New", monospace;
+      background: var(--bg-soft); border: 1px solid var(--border-soft);
+      border-radius: 6px; padding: 10px; height: 100%; overflow: auto; white-space: pre-wrap;
+    }
+    .log .lv-ok { color: var(--ok); }
+    .log .lv-err { color: var(--err); }
+    .log .lv-warn { color: var(--warn); }
+    .log .lv-step { color: var(--accent); }
+    .log .lv-dim { color: var(--text-dim); }
+    video {
+      width: 100%; max-height: 360px; background: #000;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    .status-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 14px; border-top: 1px solid var(--border);
+      background: var(--bg-panel); font-size: 11px; color: var(--text-muted);
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--ok);
+    }
+    .pulse.run { background: var(--warn); animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+
+    /* ── 弹层（sw-mask/sw-panel）：license-ui / ext-install-manager 复用 ── */
+    .sw-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+    .sw-panel { width: min(720px, 94vw); max-height: 88vh; overflow: auto; background: var(--bg-panel); color: var(--text); border-radius: 12px; box-shadow: 0 18px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; }
+    .sw-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+    .sw-title { font-weight: 700; font-size: 17px; color: var(--text); }
+    .sw-sub { margin-left: 10px; font-weight: 500; font-size: 13px; color: var(--text-muted); }
+    .sw-x { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--text-muted); }
+    .sw-body { padding: 10px 20px; font-size: 13px; line-height: 1.55; color: var(--text); }
+    .sw-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+    .sw-muted { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+    .ext-panel { max-width: 94vw; max-height: 88vh; overflow: auto; }
+    .ext-body { flex: 1; }
+    .ocr-panel { max-width: 560px; }
+    .xl-input { flex: 1; min-width: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">CY</div>
+    <div>
+      <div class="title">CYAgent 执行器</div>
+      <div class="sub">手动 / 定时执行 · 自动录像</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="theme-wrap">
+      <button class="btn" id="btn-theme">🎨 配色</button>
+      <div class="theme-menu hidden" id="theme-menu">
+        <div class="theme-item" data-theme="light">⬜ 浅色</div>
+        <div class="theme-item" data-theme="default">🌙 深色</div>
+        <div class="theme-item" data-theme="dark">⬛ 黑色</div>
+        <div class="theme-item" data-theme="red">🟥 红色</div>
+        <div class="theme-item" data-theme="blue">🟦 蓝色</div>
+        <div class="theme-item" data-theme="green">🟩 绿色</div>
+      </div>
+    </div>
+    <button class="btn" id="btn-refresh">刷新</button>
+  </header>
+
+  <main>
+    <nav>
+      <div class="nav-item active" data-tab="tasks">📋 任务清单</div>
+      <div class="nav-item" data-tab="groups">📦 流程组</div>
+      <div class="nav-item" data-tab="schedules">⏰ 定时任务</div>
+      <div class="nav-item" data-tab="videos">🎬 录像</div>
+      <div class="nav-item" data-tab="ocr">🔍 识别历史</div>
+      <div class="nav-item" data-tab="logs">📜 运行日志</div>
+    </nav>
+
+    <!-- 任务清单 -->
+    <section class="panel show" id="panel-tasks">
+      <div class="panel-head">
+        <h2>任务清单</h2>
+        <div class="spacer"></div>
+        <label style="font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px">
+          <input type="checkbox" id="chk-record" checked /> 执行时自动录像
+        </label>
+        <button class="btn primary sm" id="btn-import">📂 打开流程并发布</button>
+      </div>
+      <div class="panel-body">
+        <div class="batch-bar" id="task-batch-bar">
+          <label><input type="checkbox" id="task-sel-all" /> 全选</label>
+          <button class="btn sm" id="task-batch-run">▶ 批量执行</button>
+          <button class="btn sm" id="task-batch-on">启用</button>
+          <button class="btn sm" id="task-batch-off">停用</button>
+          <button class="btn sm danger" id="task-batch-del">移出清单</button>
+          <span class="muted" id="task-batch-info" style="color:var(--text-dim);font-size:11px"></span>
+        </div>
+        <div class="queue-panel hidden" id="queue-panel">
+          <div class="queue-head">
+            <strong>批量执行队列</strong>
+            <div class="queue-progress"><div class="queue-progress-bar" id="queue-bar"></div></div>
+            <span id="queue-count" style="font-size:11px;color:var(--text-muted)"></span>
+            <button class="btn sm danger" id="queue-stop">■ 停止队列</button>
+          </div>
+          <div class="queue-list" id="queue-list"></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th><input type="checkbox" id="task-head-sel" /></th><th>启用</th><th>任务名</th><th>流程文件</th><th>发布来源</th><th>发布时间</th><th>块数</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody id="task-tbody"></tbody>
+        </table>
+        <div class="empty" id="task-empty" style="display:none">任务清单为空。点「📂 打开流程并发布」选择流程文件加入清单。</div>
+      </div>
+    </section>
+
+    <!-- 流程组 -->
+    <section class="panel" id="panel-groups">
+      <div class="panel-head">
+        <h2>流程组</h2>
+        <div class="spacer"></div>
+        <button class="btn primary sm" id="btn-add-group">+ 新建流程组</button>
+      </div>
+      <div class="panel-body">
+        <table>
+          <thead>
+            <tr><th>启用</th><th>组名</th><th>触发</th><th>流程数</th><th>失败策略</th><th>上次执行</th><th>操作</th></tr>
+          </thead>
+          <tbody id="group-tbody"></tbody>
+        </table>
+        <div class="empty" id="group-empty" style="display:none">暂无流程组。点「+ 新建流程组」把已发布流程编排成组（可排序、手工/定时执行）。</div>
+      </div>
+    </section>
+
+    <!-- 定时 -->
+    <section class="panel" id="panel-schedules">
+      <div class="panel-head">
+        <h2>定时任务</h2>
+        <div class="spacer"></div>
+        <button class="btn sm" id="btn-holidays">节假日设置</button>
+        <button class="btn primary sm" id="btn-add-sched">+ 新建定时</button>
+      </div>
+      <div class="panel-body">
+        <div class="batch-bar" id="sched-batch-bar">
+          <label><input type="checkbox" id="sched-sel-all" /> 全选</label>
+          <button class="btn sm" id="sched-batch-on">批量启用</button>
+          <button class="btn sm" id="sched-batch-off">批量停用</button>
+          <button class="btn sm danger" id="sched-batch-del">批量删除</button>
+          <span style="color:var(--text-dim);font-size:11px" id="sched-batch-info"></span>
+        </div>
+        <table>
+          <thead>
+            <tr><th><input type="checkbox" id="sched-head-sel" /></th><th>启用</th><th>名称</th><th>流程</th><th>计划</th><th>下次运行</th><th>上次运行</th><th>操作</th></tr>
+          </thead>
+          <tbody id="sched-tbody"></tbody>
+        </table>
+        <div class="empty" id="sched-empty" style="display:none">暂无定时任务。点「+ 新建定时」按天/周/月/固定日期设定。</div>
+      </div>
+    </section>
+
+    <!-- 录像 -->
+    <section class="panel" id="panel-videos">
+      <div class="panel-head">
+        <h2>执行录像</h2>
+        <div class="spacer"></div>
+        <button class="btn sm" id="btn-recorder-cfg">⚙ 录像质量</button>
+        <button class="btn sm danger" id="btn-del-videos">删除选中</button>
+        <button class="btn sm" id="btn-open-video-dir">打开录像目录</button>
+      </div>
+      <div class="panel-body">
+        <div id="video-preview-wrap" style="margin-bottom:12px;display:none">
+          <video id="video-preview" controls></video>
+        </div>
+        <table>
+          <thead>
+            <tr><th><input type="checkbox" id="video-selall" title="全选" /></th><th>录像</th><th>流程</th><th>时间</th><th>大小</th><th>触发</th><th>操作</th></tr>
+          </thead>
+          <tbody id="video-tbody"></tbody>
+        </table>
+        <div class="empty" id="video-empty" style="display:none">暂无录像。执行流程时勾选「自动录像」即可生成。</div>
+      </div>
+    </section>
+
+    <!-- 识别历史 -->
+    <section class="panel" id="panel-ocr">
+      <div class="panel-head">
+        <h2>OCR 识别历史</h2>
+        <div class="spacer"></div>
+        <button class="btn sm" id="btn-ocr-refresh">刷新</button>
+        <button class="btn sm danger" id="btn-ocr-clear">清空历史</button>
+      </div>
+      <div class="panel-body">
+        <div id="ocr-preview-wrap" style="margin-bottom:12px;display:none">
+          <div class="ocr-text-preview" id="ocr-preview-text"></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>时间</th><th>来源</th><th>图片</th><th>识别文字</th><th>操作</th></tr>
+          </thead>
+          <tbody id="ocr-tbody"></tbody>
+        </table>
+        <div class="empty" id="ocr-empty" style="display:none">暂无识别记录。执行「图片OCR识别」或「截图识别」后自动记录。</div>
+      </div>
+    </section>
+
+    <!-- 日志 -->
+    <section class="panel" id="panel-logs">
+      <div class="panel-head">
+        <h2>运行日志</h2>
+        <div class="spacer"></div>
+        <select id="log-retention" title="日志保留期（超出才自动删除）">
+          <option value="0">长期保存</option>
+          <option value="1">保留 1 个月</option>
+          <option value="3">保留 3 个月</option>
+          <option value="6">保留 半年</option>
+          <option value="12">保留 1 年</option>
+          <option value="24">保留 2 年</option>
+        </select>
+        <input type="date" id="log-date" title="按日期筛选（空=全部）" />
+        <select id="log-flow" title="按流程筛选"><option value="">全部流程</option></select>
+        <button class="btn sm" id="btn-log-refresh">查询</button>
+        <button class="btn sm danger" id="btn-log-del">删除所选</button>
+        <button class="btn sm" id="btn-clear-log">清屏</button>
+      </div>
+      <div class="panel-body">
+        <div class="log" id="log-box">就绪。选择流程点「执行」，或等待定时触发。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status-bar">
+    <div class="pulse" id="status-dot"></div>
+    <span id="status-text">空闲</span>
+    <div class="spacer"></div>
+    <span id="agent-online-status" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:11px;transition:background .2s" title="管理平台在线凭证状态">🔗 未连接</span>
+    <span id="status-sched">定时调度：运行中</span>
+    <span id="status-ver"></span>
+  </div>
+
+  <!-- 定时编辑 -->
+  <div class="modal-mask" id="sched-mask">
+    <div class="modal">
+      <h3 id="sched-title">新建定时任务</h3>
+      <div class="field">
+        <label>任务名称</label>
+        <input type="text" id="sch-name" placeholder="如：每日数据同步" />
+      </div>
+      <div class="field">
+        <label>绑定任务（任务清单已发布）</label>
+        <select id="sch-flow"></select>
+      </div>
+      <div class="field">
+        <label>执行频率</label>
+        <select id="sch-type">
+          <option value="daily">按天 — 每天定时</option>
+          <option value="weekly">按周 — 每周指定星期</option>
+          <option value="monthly">按月 — 每月指定日期</option>
+          <option value="interval">按间隔 — 每隔 N 分钟</option>
+          <option value="datetime">精确时间 — 年-月-日 时:分</option>
+          <option value="fixed">固定日期 — 指定日期列表</option>
+        </select>
+      </div>
+      <div class="field" id="f-interval">
+        <label>执行间隔（分钟，最小 5）</label>
+        <input type="number" id="sch-interval" min="5" step="1" value="30" />
+        <div class="hint">从上次运行结束起计时；进程休眠错过的触发会在唤醒后补跑一次。</div>
+      </div>
+      <div class="field">
+        <label>执行时间</label>
+        <input type="time" id="sch-time" value="09:00" />
+        <div class="hint">24 小时制。固定日期模式可在下方每条日期单独指定时间。</div>
+      </div>
+      <div class="field" id="f-datetime">
+        <label>精确时间（每行一条，格式 <code>2026-10-15 14:30</code>，精确到年月日时分）</label>
+        <textarea id="sch-datetimes" rows="4" placeholder="2026-10-15 14:30&#10;2026-12-01 08:05"></textarea>
+        <div class="hint">到点即执行一次；同一时刻只触发一次。</div>
+      </div>
+      <div class="field" id="f-weekly">
+        <label>星期（可多选）</label>
+        <div class="checks" id="sch-weekdays">
+          <label data-d="1">周一</label><label data-d="2">周二</label><label data-d="3">周三</label>
+          <label data-d="4">周四</label><label data-d="5">周五</label><label data-d="6">周六</label>
+          <label data-d="0">周日</label>
+        </div>
+      </div>
+      <div class="field" id="f-monthly">
+        <label>每月日期（可多选，1–31 / 末）</label>
+        <div class="checks" id="sch-monthdays"></div>
+      </div>
+      <div class="field" id="f-fixed">
+        <label>固定日期列表（每行一条，支持 <code>2026-10-15</code> 或 <code>2026-10-15 14:30</code>）</label>
+        <textarea id="sch-dates" rows="4" placeholder="2026-10-15 09:00&#10;2026-12-01 14:30"></textarea>
+      </div>
+      <div class="field">
+        <label>节假日</label>
+        <div class="checks">
+          <label id="sch-skip-hol"><input type="checkbox" id="sch-skip-hol-cb" checked /> 跳过法定节假日</label>
+          <label id="sch-skip-wk"><input type="checkbox" id="sch-skip-wk-cb" /> 跳过周末</label>
+        </div>
+        <div class="hint">节假日清单在「节假日设置」中维护。</div>
+      </div>
+      <div class="field">
+        <label>录像</label>
+        <div class="checks">
+          <label id="sch-record"><input type="checkbox" id="sch-record-cb" checked /> 执行时自动录像</label>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="sch-cancel">取消</button>
+        <button class="btn primary" id="sch-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流程组编辑 -->
+  <div class="modal-mask" id="grp-mask">
+    <div class="modal">
+      <h3 id="grp-title">新建流程组</h3>
+      <div class="field">
+        <label>组名称</label>
+        <input type="text" id="grp-name" placeholder="如：日结流程组" />
+      </div>
+      <div class="field">
+        <label>触发方式</label>
+        <select id="grp-trigger">
+          <option value="manual">手工执行</option>
+          <option value="schedule">定时执行</option>
+        </select>
+      </div>
+      <div class="field" id="grp-sched-box">
+        <label>定时计划</label>
+        <div class="checks" style="align-items:center;gap:8px">
+          <select id="grp-sched-type">
+            <option value="daily">按天 — 每天定时</option>
+            <option value="weekly">按周 — 每周指定星期</option>
+            <option value="monthly">按月 — 每月指定日期</option>
+            <option value="interval">按间隔 — 每隔 N 分钟</option>
+            <option value="datetime">精确时间 — 年-月-日 时:分</option>
+            <option value="fixed">固定日期 — 指定日期列表</option>
+          </select>
+        </div>
+        <div class="checks" id="grp-f-interval" style="align-items:center;gap:8px;margin-top:6px">
+          <label>间隔（分钟，≥5）</label>
+          <input type="number" id="grp-interval" min="5" step="1" value="30" style="width:90px" />
+        </div>
+        <div class="checks" id="grp-f-time" style="align-items:center;gap:8px;margin-top:6px">
+          <label>执行时间</label>
+          <input type="time" id="grp-sched-time" value="09:00" style="width:110px" />
+        </div>
+        <div class="checks" id="grp-weekdays" style="margin-top:6px">
+          <label data-d="1">周一</label><label data-d="2">周二</label><label data-d="3">周三</label>
+          <label data-d="4">周四</label><label data-d="5">周五</label><label data-d="6">周六</label>
+          <label data-d="0">周日</label>
+        </div>
+        <div class="checks" id="grp-monthdays" style="margin-top:6px"></div>
+        <textarea id="grp-datetimes" rows="3" placeholder="2026-10-15 14:30&#10;2026-12-01 08:05" style="width:100%;margin-top:6px;display:none"></textarea>
+        <textarea id="grp-dates" rows="3" placeholder="2026-10-15 09:00&#10;2026-12-01" style="width:100%;margin-top:6px;display:none"></textarea>
+        <div class="checks" style="margin-top:6px">
+          <label><input type="checkbox" id="grp-skip-hol" checked /> 跳过法定节假日</label>
+          <label><input type="checkbox" id="grp-skip-wk" /> 跳过周末</label>
+        </div>
+        <div class="checks" style="margin-top:6px">
+          <label><input type="radio" name="grp-miss" id="grp-miss-skip" checked /> 错过即跳过</label>
+          <label><input type="radio" name="grp-miss" id="grp-miss-catch" /> 错过后补跑（12 小时内）</label>
+        </div>
+        <div class="hint">按周勾选星期/按月勾选日期；精确时间每行一条（年-月-日 时:分）；节假日清单与定时任务共用。interval 按间隔类型始终自动补跑，与错过策略无关。</div>
+      </div>
+      <div class="field">
+        <label>失败策略</label>
+        <select id="grp-onerror">
+          <option value="stop">失败停止（中断剩余）</option>
+          <option value="continue">失败继续（跑完剩余）</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>单流程失败重试</label>
+        <div class="checks" style="align-items:center;gap:8px">
+          <select id="grp-retry-times">
+            <option value="0">0 次（不重试）</option>
+            <option value="1">1 次</option>
+            <option value="2">2 次</option>
+            <option value="3">3 次</option>
+          </select>
+          <label>间隔</label>
+          <select id="grp-retry-interval">
+            <option value="1">1 秒</option>
+            <option value="2">2 秒</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+            <option value="10">10 秒</option>
+          </select>
+        </div>
+        <div class="hint">0=不重试（默认）；与流程内容里的「容错重试」互不影响。</div>
+      </div>
+      <div class="field">
+        <label>录像</label>
+        <div class="checks">
+          <label><input type="checkbox" id="grp-record" checked /> 执行时自动录像</label>
+        </div>
+        <div class="hint">组设置覆盖顶部全局录像勾选。</div>
+      </div>
+      <div class="field">
+        <label>组内流程（从已发布任务添加，可拖拽/↑↓ 排序）</label>
+        <div class="checks" style="align-items:center;gap:8px">
+          <select id="grp-add-sel" style="flex:1"></select>
+          <button class="btn sm" id="grp-add-btn">＋ 添加</button>
+        </div>
+        <div id="grp-items" style="margin-top:8px"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="grp-cancel">取消</button>
+        <button class="btn primary" id="grp-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 节假日 -->
+  <div class="modal-mask" id="hol-mask">
+    <div class="modal">
+      <h3>节假日设置</h3>
+      <div class="field">
+        <label>法定节假日（每行一条，支持 <code>2026-10-01</code> 或 <code>2026-10-01~2026-10-07</code> 区间）</label>
+        <textarea id="hol-dates" rows="8" placeholder="2026-10-01~2026-10-07&#10;2026-01-01"></textarea>
+        <div class="hint">定时任务勾选「跳过节假日」后，落在这些日期上的执行会被跳过。</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="hol-cancel">取消</button>
+        <button class="btn primary" id="hol-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流程组执行历史 -->
+  <div class="modal-mask" id="hist-mask">
+    <div class="modal" style="width:560px">
+      <h3 id="hist-title">执行历史</h3>
+      <div class="field" style="max-height:420px;overflow:auto" id="hist-list"></div>
+      <div class="modal-actions">
+        <button class="btn" id="hist-csv">📄 导出 CSV</button>
+        <button class="btn danger" id="hist-clear">🗑 清空历史</button>
+        <button class="btn" id="hist-refresh">刷新</button>
+        <button class="btn primary" id="hist-close">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 录像质量 -->
+  <div class="modal-mask" id="rec-mask">
+    <div class="modal">
+      <h3>录像质量设置</h3>
+      <div class="field">
+        <label>码率</label>
+        <select id="rec-bitrate">
+          <option value="100000">极低 — 100 kbps</option>
+          <option value="200000">很低 — 200 kbps</option>
+          <option value="300000">低 — 300 kbps</option>
+          <option value="500000">较低 — 500 kbps</option>
+          <option value="1000000">中 — 1 Mbps（默认）</option>
+          <option value="2000000">高 — 2 Mbps</option>
+          <option value="4000000">超高 — 4 Mbps</option>
+          <option value="custom">自定义…</option>
+        </select>
+        <input type="number" id="rec-bitrate-custom" min="100000" max="20000000" step="100000" style="display:none;margin-top:6px" placeholder="bps，如 1500000" />
+        <div class="hint">码率越低文件越小、清晰度越低（最低 100 kbps）；只影响新录像。</div>
+      </div>
+      <div class="field">
+        <label>帧率（fps）</label>
+        <select id="rec-fps">
+          <option value="2">2</option>
+          <option value="5">5</option>
+          <option value="8" selected>8（默认）</option>
+          <option value="12">12</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>分辨率上限</label>
+        <select id="rec-res">
+          <option value="1280x720">1280×720</option>
+          <option value="1600x900" selected>1600×900（默认）</option>
+          <option value="1920x1080">1920×1080</option>
+          <option value="0x0">原始大小</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>编码</label>
+        <select id="rec-codec">
+          <option value="vp8" selected>vp8（兼容最好）</option>
+          <option value="vp9">vp9（体积更小）</option>
+          <option value="h264">h264（环境不支持时自动回退 vp8）</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="rec-cancel">取消</button>
+        <button class="btn primary" id="rec-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="commands.js"></script>
+  <script src="cond-engine.js"></script>
+  <script src="debug.js"></script>
+  <script src="license-ui.js"></script>
+  <script src="agent-config-ui.js"></script>
+  <script src="runner.js"></script>
+</body>
+</html>

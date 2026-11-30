@@ -1,0 +1,248 @@
+{
+  "timestamp": "2026-11-06T12:23:16.094Z",
+  "summary": {
+    "totalTests": 7200,
+    "successTests": 4142,
+    "accurateTests": 4022,
+    "successRate": "57.5%",
+    "accuracyRate": "55.9%",
+    "stabilityRate": "100.0%",
+    "avgElapsed": "1ms"
+  },
+  "bySite": [
+    {
+      "name": "1688",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "淘宝",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "天猫",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "苏宁易购",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "当当网",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "携程",
+      "total": 300,
+      "success": 300,
+      "accurate": 300,
+      "rate": "100.0%",
+      "accuracy": "100.0%"
+    },
+    {
+      "name": "网易严选",
+      "total": 300,
+      "success": 300,
+      "accurate": 240,
+      "rate": "100.0%",
+      "accuracy": "80.0%"
+    },
+    {
+      "name": "京东",
+      "total": 300,
+      "success": 182,
+      "accurate": 122,
+      "rate": "60.7%",
+      "accuracy": "40.7%"
+    },
+    {
+      "name": "饿了么",
+      "total": 300,
+      "success": 180,
+      "accurate": 180,
+      "rate": "60.0%",
+      "accuracy": "60.0%"
+    },
+    {
+      "name": "华为商城",
+      "total": 300,
+      "success": 180,
+      "accurate": 180,
+      "rate": "60.0%",
+      "accuracy": "60.0%"
+    },
+    {
+      "name": "天猫国际",
+      "total": 300,
+      "success": 180,
+      "accurate": 180,
+      "rate": "60.0%",
+      "accuracy": "60.0%"
+    },
+    {
+      "name": "京东国际",
+      "total": 300,
+      "success": 180,
+      "accurate": 180,
+      "rate": "60.0%",
+      "accuracy": "60.0%"
+    },
+    {
+      "name": "拼多多",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "唯品会",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "小红书",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "美团",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "去哪儿",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "小米商城",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "得物",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "闲鱼",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "视频号",
+      "total": 300,
+      "success": 120,
+      "accurate": 120,
+      "rate": "40.0%",
+      "accuracy": "40.0%"
+    },
+    {
+      "name": "亚马逊",
+      "total": 300,
+      "success": 60,
+      "accurate": 60,
+      "rate": "20.0%",
+      "accuracy": "20.0%"
+    },
+    {
+      "name": "抖音电商",
+      "total": 300,
+      "success": 0,
+      "accurate": 0,
+      "rate": "0.0%",
+      "accuracy": "0.0%"
+    },
+    {
+      "name": "快手电商",
+      "total": 300,
+      "success": 0,
+      "accurate": 0,
+      "rate": "0.0%",
+      "accuracy": "0.0%"
+    }
+  ],
+  "byType": [
+    {
+      "type": "img",
+      "total": 1440,
+      "success": 1140,
+      "accurate": 1140,
+      "rate": "79.2%",
+      "accuracy": "79.2%"
+    },
+    {
+      "type": "title",
+      "total": 1440,
+      "success": 1082,
+      "accurate": 1082,
+      "rate": "75.1%",
+      "accuracy": "75.1%"
+    },
+    {
+      "type": "btn",
+      "total": 1440,
+      "success": 840,
+      "accurate": 840,
+      "rate": "58.3%",
+      "accuracy": "58.3%"
+    },
+    {
+      "type": "searchBox",
+      "total": 1440,
+      "success": 540,
+      "accurate": 420,
+      "rate": "37.5%",
+      "accuracy": "29.2%"
+    },
+    {
+      "type": "price",
+      "total": 1440,
+      "success": 540,
+      "accurate": 540,
+      "rate": "37.5%",
+      "accuracy": "37.5%"
+    }
+  ]
+}
