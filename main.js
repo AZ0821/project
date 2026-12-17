@@ -6197,7 +6197,11 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
     }
     case "file.copyDir": {
       const FileEngine = require("./file-engine.js");
-      const r = FileEngine.copyDir(V("src", ""), V("dst", ""));
+      const srcDir = String(V("src", ""));
+      const dstDir = String(V("dst", ""));
+      if (!srcDir) return { ok: false, error: "源目录不能为空" };
+      if (!dstDir) return { ok: false, error: "目标目录不能为空" };
+      const r = FileEngine.copyDir(srcDir, dstDir);
       return r.ok ? { ok: true, detail: `已复制目录 ${r.src} → ${r.dst}` } : { ok: false, error: r.error };
     }
     case "file.size": {
@@ -6276,14 +6280,19 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
     case "csv.write": {
       const FileEngine = require("./file-engine.js");
       const data = V("data", "[]");
-      const arr = typeof data === "string" ? JSON.parse(data) : data;
+      let arr;
+      try { arr = typeof data === "string" ? JSON.parse(data) : data; } catch(_) { return { ok: false, error: "data 参数不是有效的 JSON 数组" }; }
+      if (!Array.isArray(arr)) return { ok: false, error: "data 参数不是数组（请传 JSON 数组文本）" };
       const r = FileEngine.csvWrite(V("path", ""), arr, V("delimiter", ","));
       return r.ok ? { ok: true, detail: `写入 ${r.rows} 行` } : { ok: false, error: r.error };
     }
     case "csv.append": {
       const FileEngine = require("./file-engine.js");
       const row = V("row", "");
-      const r = FileEngine.csvAppend(V("path", ""), typeof row === "string" ? JSON.parse(row) : row, V("delimiter", ","));
+      let rowArr;
+      try { rowArr = typeof row === "string" ? JSON.parse(row) : row; } catch(_) { return { ok: false, error: "row 参数不是有效的 JSON 数组" }; }
+      if (!Array.isArray(rowArr)) return { ok: false, error: "row 参数不是数组（请传 JSON 数组文本）" };
+      const r = FileEngine.csvAppend(V("path", ""), rowArr, V("delimiter", ","));
       return r.ok ? { ok: true, detail: `已追加到 ${r.path}` } : { ok: false, error: r.error };
     }
     case "csv.header": {
