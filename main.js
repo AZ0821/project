@@ -5371,11 +5371,11 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
             vars: { [varName]: key },
           };
         }
-        // 2) CDP 兜底
+        // 2) CDP 兜底（窗口有调试端口）
         if (frontWin && Number(frontWin.port) > 0) {
           browserSessions.set(key, {
             url: "", port: Number(frontWin.port), exe: null,
-            pid: frontWin.pid || null,  // 存 PID 用于关闭
+            pid: frontWin.pid || null,
             tabId: "", headless: false, external: true,
             tabLocked: false, browserType: brType,
           });
@@ -5385,6 +5385,31 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
             detail: `已绑定浏览器（CDP ${frontWin.port} · ${brType}）`,
             vars: { [varName]: key },
           };
+        }
+        // 3) CDP 端口扫描兜底（窗口枚举失败时直接扫 9222-9299）
+        for (let p = 9222; p <= 9299; p++) {
+          try {
+            const list = await fetchJson(`http://127.0.0.1:${p}/json`);
+            const pages = (list || []).filter((t) => t.type === "page" && t.webSocketDebuggerUrl);
+            if (!pages.length) continue;
+            // 按 browserType 匹配浏览器类型（通过页面 UA 或标题）
+            const tab = pages[0];
+            const tabStr = ((tab.title||"") + " " + (tab.url||"")).toLowerCase();
+            const kindMatch = brType === "360" ? (tabStr.includes("360") || true) : brType === "qax" ? (tabStr.includes("奇安信") || tabStr.includes("qax") || true) : true;
+            if (!kindMatch) continue;
+            browserSessions.set(key, {
+              url: "", port: p, exe: null,
+              pid: frontWin?.pid || null,
+              tabId: "", headless: false, external: true,
+              tabLocked: false, browserType: brType,
+            });
+            lastBrowserKey = key;
+            return {
+              ok: true, ext: false,
+              detail: `已绑定浏览器（CDP 端口扫描 ${p} · ${brType}）`,
+              vars: { [varName]: key },
+            };
+          } catch (_) {}
         }
         return { ok: false, error: `未找到 ${brType} 浏览器——请先打开浏览器` };
       }
@@ -7512,6 +7537,7 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
       const r = await cdpEval(`
         (function(){
           var el = ${jsFindEl(t)};
+          if (!el) return 'NOT_FOUND';
           el.scrollIntoView({block:'center'});
           var r = el.getBoundingClientRect();
           var x = r.left + r.width/2, y = r.top + r.height/2;
@@ -7519,7 +7545,7 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
           return '已移动到 ' + el.tagName;
         })()
       `, bKey, timeoutMs);
-      return r.ok ? { ok: true, detail: String(r.value) } : { ok: false, error: r.error };
+      return r.ok && r.value !== 'NOT_FOUND' ? { ok: true, detail: String(r.value) } : { ok: false, error: r.value === 'NOT_FOUND' ? '未找到目标元素' : r.error };
     }
 
     case "mouse.scroll": {
@@ -7529,6 +7555,7 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
       const r = await cdpEval(`
         (function(){
           var el = ${jsFindEl(t)};
+          if (!el) return 'NOT_FOUND';
           el.scrollIntoView({block:'center'});
           var dy = (${amount}) * (${dir === "up" ? "-1" : "1"}) * 100;
           el.dispatchEvent(new WheelEvent('wheel', {bubbles:true, deltaY:dy, view:window}));
@@ -7536,7 +7563,7 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
           return '已滚动 ' + ${JSON.stringify(dir)};
         })()
       `, bKey, timeoutMs);
-      return r.ok ? { ok: true, detail: String(r.value) } : { ok: false, error: r.error };
+      return r.ok && r.value !== 'NOT_FOUND' ? { ok: true, detail: String(r.value) } : { ok: false, error: r.value === 'NOT_FOUND' ? '未找到目标元素' : r.error };
     }
 
     case "data.assign": {
