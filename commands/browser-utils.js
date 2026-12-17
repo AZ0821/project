@@ -362,7 +362,7 @@ function findBrowserExe(preference) {
     chrome: [which("google-chrome"), which("google-chrome-stable"), which("chromium-browser"), which("chromium")].filter(Boolean),
     edge: [which("microsoft-edge"), which("microsoft-edge-stable"), which("microsoft-edge-beta")].filter(Boolean),
     firefox: [which("firefox"), which("firefox-esr")].filter(Boolean),
-    "360": [which("360chrome"), which("360browser"), which("360se"), "/usr/bin/360chrome", "/usr/bin/360browser", "/opt/360chrome/360chrome", "/opt/360browser/360browser"].filter(Boolean),
+    "360": ["/opt/browser360/browser360", which("360chrome"), which("360browser"), which("360se"), "/usr/bin/360chrome", "/usr/bin/360browser", "/opt/360chrome/360chrome", "/opt/360browser/360browser"].filter(Boolean),
     qax: ["/opt/qianxin.com/qaxbrowser/qaxbrowser", which("qaxbrowser"), "/opt/qaxbrowser/qaxbrowser"].filter(Boolean),
   };
   // 不降级：只用指定浏览器，找不到返回 null
@@ -564,6 +564,58 @@ function pickLog(msg) {
 }
 
 async function enumerateBrowserWindows() {
+  // Linux: wmctrl 枚举浏览器窗口
+  if (process.platform === "linux") {
+    try {
+      const { execSync } = require("child_process");
+      const wmOut = execSync("wmctrl -lpG 2>/dev/null || true", { encoding: "utf8", timeout: 5000 });
+      const lines = (wmOut || "").trim().split("\n").filter(Boolean);
+      let procMap = {};
+      try {
+        const psOut = execSync("ps -eo pid,comm,args --no-headers 2>/dev/null || true", { encoding: "utf8", timeout: 5000 });
+        for (const line of psOut.split("\n")) {
+          const m = line.trim().match(/^(\d+)\s+(\S+)\s+(.*)/);
+          if (!m) continue;
+          const pid = parseInt(m[1]);
+          const pname = (m[2] || "").toLowerCase();
+          const args = m[3] || "";
+          if (/chrome|chromium|360|qaxbrowser|msedge|firefox/i.test(pname) || /chrome|chromium|360|qax|msedge|firefox/i.test(args)) {
+            procMap[pid] = { pname, args };
+          }
+        }
+      } catch (_) {}
+      const out = [];
+      let zi = 0;
+      for (const line of lines) {
+        const m = line.match(/^(0x[0-9a-f]+)\s+(\d+)\s+(\d+)\s+(-?\d+)\s+(-?\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(.*)/);
+        if (!m) continue;
+        const pid = parseInt(m[3]);
+        const proc = procMap[pid];
+        if (!proc) continue;
+        const title = m[9] || "";
+        const cli = proc.args;
+        const portM = cli.match(/remote-debugging-port[=\s]+(\d+)/i);
+        const um = cli.match(/https?:\/\/[^\s"]+/i);
+        const pname = proc.pname;
+        out.push({
+          pid,
+          title: String(title).slice(0, 80),
+          x: parseInt(m[4]) || 0,
+          y: parseInt(m[5]) || 0,
+          w: parseInt(m[6]) || 0,
+          h: parseInt(m[7]) || 0,
+          port: portM ? parseInt(portM[1]) : 0,
+          url: um ? um[0] : "",
+          exe: cli.split(/\s+/)[0] || "",
+          kind: pname.includes("msedge") ? "edge" : pname.includes("firefox") ? "firefox" : pname.includes("360") ? "360" : pname.includes("qax") ? "qax" : "chrome",
+          z: zi++,
+        });
+      }
+      return out;
+    } catch (e) {
+      return [];
+    }
+  }
   // Win32 浏览器窗口：按 Z 序（顶在前）枚举 + 精确矩形（left/top/right/bottom → x/y/w/h）
   const ps = `
 $ErrorActionPreference='SilentlyContinue'

@@ -223,6 +223,8 @@ contextBridge.exposeInMainWorld("flowcraft", {
   pathToFileUrl: (p) => ipcRenderer.invoke("app:pathToFileUrl", p || ""),
 
   winMinimize: () => ipcRenderer.invoke("win:minimize"),
+  winMaximize: () => ipcRenderer.invoke("win:maximize"),
+  wmctrlInvoke: (args) => ipcRenderer.invoke("wmctrl:invoke", args),
   winRestore: () => ipcRenderer.invoke("win:restore"),
   winHold: () => ipcRenderer.invoke("win:hold"),
   winRelease: () => ipcRenderer.invoke("win:release"),

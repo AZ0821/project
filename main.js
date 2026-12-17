@@ -3545,7 +3545,7 @@ function findBrowserExe(preference) {
     chrome: [which("google-chrome"), which("google-chrome-stable"), which("chromium-browser"), which("chromium")].filter(Boolean),
     edge: [which("microsoft-edge"), which("microsoft-edge-stable"), which("microsoft-edge-beta")].filter(Boolean),
     firefox: [which("firefox"), which("firefox-esr")].filter(Boolean),
-    "360": [which("360chrome"), which("360browser"), which("360se"), "/usr/bin/360chrome", "/usr/bin/360browser", "/opt/360chrome/360chrome", "/opt/360browser/360browser"].filter(Boolean),
+    "360": ["/opt/browser360/browser360", which("360chrome"), which("360browser"), which("360se"), "/usr/bin/360chrome", "/usr/bin/360browser", "/opt/360chrome/360chrome", "/opt/360browser/360browser"].filter(Boolean),
     qax: ["/opt/qianxin.com/qaxbrowser/qaxbrowser", which("qaxbrowser"), "/opt/qaxbrowser/qaxbrowser"].filter(Boolean),
   };
   // 不降级：只用指定浏览器，找不到返回 null
@@ -6307,12 +6307,12 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
     }
     case "csv.toExcel": {
       const FileEngine = require("./file-engine.js");
-      const r = FileEngine.csvToExcel(V("path", ""), V("output", ""), V("delimiter", ","));
+      const r = await FileEngine.csvToExcel(V("path", ""), V("output", ""), V("delimiter", ","));
       return r.ok ? { ok: true, detail: `转换 ${r.rows} 行 → ${r.path}` } : { ok: false, error: r.error };
     }
     case "csv.fromExcel": {
       const FileEngine = require("./file-engine.js");
-      const r = FileEngine.csvFromExcel(V("path", ""), V("output", ""), V("sheet", "Sheet1"), V("delimiter", ","));
+      const r = await FileEngine.csvFromExcel(V("path", ""), V("output", ""), V("sheet", "Sheet1"), V("delimiter", ","));
       return r.ok ? { ok: true, detail: `导出 ${r.rows} 行 → ${r.path}` } : { ok: false, error: r.error };
     }
 
@@ -15386,6 +15386,27 @@ ipcMain.handle("win:minimize", async (e) => {
     return { ok: false, error: err && err.message };
   }
 });
+ipcMain.handle("wmctrl:invoke", async (_e, args) => {
+  try {
+    const { execSync } = require("child_process");
+    const cmds = Array.isArray(args) ? args : [String(args || "")];
+    for (const cmd of cmds) {
+      execSync(cmd, { timeout: 3000 });
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err && err.message };
+  }
+});
+ipcMain.handle("win:maximize", async (e) => {
+  try {
+    const w = BrowserWindow.fromWebContents(e.sender) || BrowserWindow.getFocusedWindow() || runnerWin || win;
+    if (w && !w.isDestroyed()) w.maximize();
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err && err.message };
+  }
+});
 ipcMain.handle("win:restore", async (e) => {
   try {
     const w = BrowserWindow.fromWebContents(e.sender) || runnerWin || win;
@@ -16122,7 +16143,7 @@ ipcMain.handle("browser:listCandidates", async () => {
           tabId: p.id,
           title: p.title || "(无标题)",
           url: p.url || "",
-          browser: /edg/i.test(String(p.url)) ? "Edge" : "Chrome",
+          browser: (function(){ const u=String(p.url||""); const t=String(p.title||""); if(/edg/i.test(u)) return "Edge"; if(/360|browser360/i.test(t)) return "360安全浏览器"; if(/奇安信|qax/i.test(t)) return "奇安信"; return "Chrome"; })(),
         }));
       } catch (_) {
         return [];
@@ -16130,13 +16151,34 @@ ipcMain.handle("browser:listCandidates", async () => {
     })
   );
   for (const arr of scans) bindable.push(...arr);
-  // 2) Win32 浏览器窗口（无调试端口 → 不可绑定，给引导）
+  // 2) 浏览器窗口（无调试端口 → 不可绑定，给引导）
   let windows = [];
   try {
+    if (process.platform === "linux") {
+      // Linux: ps 扫描浏览器进程
+      const { execSync } = require("child_process");
+      const psOut = execSync("ps -eo pid,comm,args --no-headers 2>/dev/null || true", { encoding: "utf8", timeout: 5000 });
+      for (const line of psOut.split("\n")) {
+        const m = line.trim().match(/^(\d+)\s+(\S+)\s+(.*)/);
+        if (!m) continue;
+        const pid = parseInt(m[1]);
+        const pname = (m[2] || "").toLowerCase();
+        const cli = m[3] || "";
+        if (!/chrome|chromium|360|qaxbrowser|msedge|firefox/i.test(pname) && !/chrome|chromium|360|qax|msedge|firefox/i.test(cli)) continue;
+        const hasDebug = /remote-debugging-port/i.test(cli);
+        const um = cli.match(/https?:\/\/[^\s"]+/i);
+        windows.push({
+          pid,
+          browser: /msedge/i.test(pname) ? "Edge" : /360/i.test(pname) ? "360安全浏览器" : /qax/i.test(pname) ? "奇安信" : "Chrome",
+          url: um ? um[0] : "",
+          hasDebug,
+        });
+      }
+    } else {
     // execFile 参数数组直调（不经 cmd，避免引号/$_ 吞噬）
     const psOut = await new Promise((resolve) => {
       execFileCb("powershell", ["-NoProfile", "-Command",
-        "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe' OR Name='msedge.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress"],
+        "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe' OR Name='msedge.exe' OR Name='360chrome.exe' OR Name='qaxbrowser.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress"],
         { timeout: 8000 }, (err, stdout) => resolve(err ? "" : stdout));
     });
     let arr = [];
@@ -16148,10 +16190,11 @@ ipcMain.handle("browser:listCandidates", async () => {
       const um = cli.match(/https?:\/\/[^\s"]+/i);
       windows.push({
         pid: it && it.ProcessId,
-        browser: /msedge/i.test(cli) ? "Edge" : "Chrome",
+        browser: /msedge/i.test(cli) ? "Edge" : /360/i.test(String(it&&it.Name||""))||/360chrome/i.test(cli) ? "360安全浏览器" : /qax/i.test(String(it&&it.Name||""))||/qaxbrowser/i.test(cli) ? "奇安信" : "Chrome",
         url: um ? um[0] : "",
         hasDebug,
       });
+    }
     }
   } catch (_) {}
   return { ok: true, bindable, windows };

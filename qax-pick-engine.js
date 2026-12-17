@@ -195,11 +195,9 @@ function generateSelector(node) {
     sel += "." + node.classes.map((c) => c.replace(/[^a-zA-Z0-9_-]/g, (m) => "\\" + m)).join(".");
   }
 
-  // 唯一性检查
-  if (node.parent) {
-    const nth = node.nth || node.index;
-    if (nth > 1) sel += `:nth-child(${nth})`;
-  }
+  // 唯一性：始终追加 :nth-of-type 保证选择器唯一
+  const nth = node.nth || node.index || 1;
+  sel += ":nth-of-type(" + nth + ")";
   return sel;
 }
 
@@ -220,11 +218,11 @@ class PickEngine {
     if (this.conn) this.conn.close();
     this.conn = new CdpConnection(wsUrl);
     await this.conn.connect();
-    // 启用核心域
+    // 启用核心域（Overlay 可选，旧内核可能不支持）
     await this.conn.send("DOM.enable");
     await this.conn.send("Runtime.enable");
     await this.conn.send("CSS.enable");
-    await this.conn.send("Overlay.enable");
+    await this.conn.send("Overlay.enable").catch(() => {});
     this._enabled = true;
     return true;
   }
@@ -252,66 +250,119 @@ class PickEngine {
   async pickAt(x, y) {
     if (!this._enabled) throw new Error('引擎未连接');
     
-    // 获取文档信息
-    const { root } = await this.conn.send('DOM.getDocument', { depth: 0 });
-    
-    // 坐标 → 节点（使用绝对坐标）
-    let nodeId = 0;
+    // 首选：elementFromPoint（跨浏览器最可靠）+ 向上找有意义的交互元素
     try {
+      const { result } = await this.conn.send('Runtime.evaluate', {
+        expression: `(function() {
+          var el = document.elementFromPoint(${Math.round(x)}, ${Math.round(y)});
+          if (!el) return null;
+          
+          // 向上找最近的交互元素（button/input/a/label 等）或有 id 的语义元素
+          // 用户双击的是视觉上的"按钮/链接"，应该拾取外层交互元素而非内部 span/i 等
+          var best = el;
+          var INTERACTIVE = 'a,button,input,select,textarea,label,th,td,li,summary,[role=button],[role=link],[role=checkbox],[role=tab],[role=menuitem],[onclick],[tabindex]';
+          var p = el;
+          var depth = 0;
+          while (p && p !== document.body && depth < 6) {
+            // 交互元素 → 直接选它
+            if (p.matches && p.matches(INTERACTIVE)) { best = p; break; }
+            // 有 id 且有可见内容 → 选它
+            if (p.id && p.textContent && p.textContent.trim().length > 0) { best = p; break; }
+            // 有 onclick/role 属性 → 选它
+            if (p.getAttribute && (p.getAttribute('onclick') || p.getAttribute('role'))) { best = p; break; }
+            p = p.parentElement;
+            depth++;
+          }
+          
+          var r = best.getBoundingClientRect();
+          var attrs = {};
+          for (var i = 0; i < best.attributes.length; i++) attrs[best.attributes[i].name] = best.attributes[i].value;
+          
+          // 生成唯一性选择器
+          function esc(s) { return (s||'').replace(/[^a-zA-Z0-9_-]/g, function(m){return '\\'+m;}); }
+          var selector = '';
+          if (best.id) {
+            selector = '#' + esc(best.id);
+          } else {
+            // 从元素向上构建最短唯一选择器
+            var parts = [];
+            var q = best;
+            while (q && q !== document.documentElement && parts.length < 5) {
+              var part = q.tagName.toLowerCase();
+              if (q.id) { parts.unshift('#' + esc(q.id)); break; }
+              if (q.className && typeof q.className === 'string') {
+                var cls = q.className.trim().split(/\s+/).slice(0, 2).map(esc).join('.');
+                if (cls) part += '.' + cls;
+              }
+              // nth-of-type 保证唯一
+              var idx = 1, sib = q;
+              while ((sib = sib.previousElementSibling) !== null) { if (sib.tagName === q.tagName) idx++; }
+              part += ':nth-of-type(' + idx + ')';
+              parts.unshift(part);
+              q = q.parentElement;
+            }
+            selector = parts.join(' > ');
+          }
+          
+          // 检查选择器唯一性
+          try {
+            var cnt = document.querySelectorAll(selector).length;
+            if (cnt > 1) {
+              // 追加 :nth-of-type
+              var idx2 = 1, sib2 = best;
+              while ((sib2 = sib2.previousElementSibling) !== null) { if (sib2.tagName === best.tagName) idx2++; }
+              selector += ':nth-of-type(' + idx2 + ')';
+            }
+          } catch(_){}
+          
+          return JSON.stringify({
+            tag: best.tagName.toLowerCase(),
+            id: best.id || '',
+            name: best.name || '',
+            type: best.type || '',
+            classes: Array.from(best.classList),
+            text: (best.textContent || '').trim().substring(0, 100),
+            value: (best.value || '').substring(0, 50),
+            href: best.href || '',
+            src: best.src || '',
+            placeholder: best.placeholder || '',
+            rect: {x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height)},
+            attributes: attrs,
+            selector: selector,
+            depth: depth
+          });
+        })()`,
+        returnByValue: true,
+      });
+      
+      if (result && result.value) {
+        const info = JSON.parse(result.value);
+        info.nodeId = 0;
+        info.boxModel = {
+          width: info.rect.width, height: info.rect.height,
+          content: [info.rect.x, info.rect.y, info.rect.x+info.rect.width, info.rect.y, info.rect.x+info.rect.width, info.rect.y+info.rect.height, info.rect.x, info.rect.y+info.rect.height]
+        };
+        info.styles = {};
+        return { ok: true, ...info };
+      }
+    } catch(_) {}
+    
+    // 备选：DOM.getNodeForLocation
+    try {
+      const { root } = await this.conn.send('DOM.getDocument', { depth: 0 });
       const r1 = await this.conn.send('DOM.getNodeForLocation', {
         x: Math.round(x), y: Math.round(y),
         includeUserAgentShadowDOM: true,
       });
-      nodeId = r1.nodeId || 0;
+      const nodeId = r1.nodeId || 0;
+      if (nodeId) {
+        const nodeInfo = await this._describeNode(nodeId);
+        await this.highlightNode(nodeId);
+        return { ok: true, ...nodeInfo };
+      }
     } catch(_) {}
     
-    // 备选：通过 JS 查询坐标下的元素
-    if (!nodeId) {
-      try {
-        const { result } = await this.conn.send('Runtime.evaluate', {
-          expression: `(function() {
-            var el = document.elementFromPoint(${Math.round(x)}, ${Math.round(y)});
-            if (!el) return '0';
-            // 返回元素路径让 DOM.querySelector 定位
-            return '1';
-          })()`,
-          returnByValue: true,
-        });
-        if (result.value === '1') {
-          const { result: r2 } = await this.conn.send('Runtime.evaluate', {
-            expression: `(function() {
-              var el = document.elementFromPoint(${Math.round(x)}, ${Math.round(y)});
-              if (!el) return null;
-              var r = el.getBoundingClientRect();
-              return JSON.stringify({
-                tag: el.tagName.toLowerCase(),
-                id: el.id || '',
-                name: el.name || '',
-                type: el.type || '',
-                classes: Array.from(el.classList),
-                text: (el.textContent || '').trim().substring(0, 100),
-                rect: {x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height)},
-                attributes: (function(){var a={};for(var i=0;i<el.attributes.length;i++)a[el.attributes[i].name]=el.attributes[i].value;return a;})()
-              });
-            })()`,
-            returnByValue: true,
-          });
-          if (r2.value) {
-            const info = JSON.parse(r2.value);
-            info.nodeId = 0;
-            info.selector = info.id ? '#'+info.id : info.tag.toLowerCase();
-            info.boxModel = { width: info.rect.width, height: info.rect.height, content: [info.rect.x, info.rect.y, info.rect.x+info.rect.width, info.rect.y, info.rect.x+info.rect.width, info.rect.y+info.rect.height, info.rect.x, info.rect.y+info.rect.height] };
-            info.styles = {};
-            return { ok: true, ...info };
-          }
-        }
-      } catch(_) {}
-    }
-    
-    if (!nodeId) return { ok: false, error: '该位置无元素' };
-    const nodeInfo = await this._describeNode(nodeId);
-    await this.highlightNode(nodeId);
-    return { ok: true, ...nodeInfo };
+    return { ok: false, error: '该位置无元素' };
   }
 
   /**

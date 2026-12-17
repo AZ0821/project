@@ -168,7 +168,7 @@
 
   // 枚举类文本参数的建议下拉（datalist）——仍可手输 / ${变量}
   const TEXT_ENUM_SUGGESTIONS = {
-    browserType: ["chrome", "edge", "firefox", "360", "qax"],
+    browserType: ["qax", "360", "chrome", "edge", "firefox"],
     position: ["end", "start"],
     frame: ["main"],
     attr: ["text", "href", "src", "value", "class", "id", "title", "alt", "placeholder", "innerHTML"],
@@ -2838,7 +2838,7 @@
     }
   }
 
-  function insertCommand(commandId, atIndex) {
+  window.insertCommand = function(commandId, atIndex) {
     const cmd = findCommand(commandId);
     if (!cmd) return;
     if (global.RpaDebug && RpaDebug.isRunning()) {
@@ -6404,6 +6404,11 @@ el.addEventListener("drop", (e) => {
                   <option value="selector">🔍 选择器</option>
                   <option value="browse">📋 浏览</option>
                 </select>
+                <select class="btn sm" data-el-browsel title="拾取浏览器（点击切换）" style="padding:2px 4px;font-size:11px">
+                  <option value="auto">🖥 自动</option>
+                  <option value="qax">🖥 奇安信</option>
+                  <option value="360">🖥 360</option>
+                </select>
                 <button type="button" class="btn sm primary" data-el-pick="${p.key}">${empty ? "◎ 自动拾取" : "重新拾取"}</button>
                 <button type="button" class="btn sm" data-el-edit="${p.key}" ${empty ? "disabled" : ""}>✎ 编辑</button>
                 <button type="button" class="btn sm" data-el-validate="${p.key}" ${empty ? "disabled" : ""}>✓ 校验</button>
@@ -7666,7 +7671,7 @@ el.addEventListener("drop", (e) => {
         const key = btn.dataset.brAuto;
         const cur = findStepSafe(step.id, stepIndexAtRender);
         if (!cur) { toast("步骤已变化，请重新选中", "err"); return; }
-        const brType = String((cur.inputs && cur.inputs.browserType) || "chrome");
+        const brType = String((cur.inputs && cur.inputs.browserType) || "qax");
         const varName = String((cur.inputs && cur.inputs.var) || "browser1");
         const fc = global.flowcraft || window.flowcraft;
         if (!fc || typeof fc.browserBindAuto !== "function") {
@@ -8643,6 +8648,16 @@ el.addEventListener("drop", (e) => {
     }
     window._cancelPick = cancelPickGuard;
 
+// ===== 浏览器拾取偏好（奇安信/360/自动，跨会话记忆）=====
+const BR_PICK_KEY = "cyagent_br_pick_pref";
+const BR_PICK_PORTS = { "qax": 9223, "360": 9224, "auto": 0 };
+window._getBrPickPref = function() {
+  try { return localStorage.getItem(BR_PICK_KEY) || "auto"; } catch(_) { return "auto"; }
+};
+window._setBrPickPref = function(v) {
+  try { localStorage.setItem(BR_PICK_KEY, v); } catch(_){}
+};
+
     // ===== 拾取模式偏好（双击/坐标/选择器/浏览，跨会话记忆）=====
     const PICK_MODE_KEY = "fc_pick_mode";
     const PICK_MODES = {
@@ -8721,7 +8736,7 @@ el.addEventListener("drop", (e) => {
           },
           onNeedBrowser: () => {
             // 未绑定/不可达 → 自动认浏览器后继续拾取（读取步骤的 browserType + tabText）
-            const bType = String((cur.inputs && cur.inputs.browserType) || "chrome");
+            const bType = String((cur.inputs && cur.inputs.browserType) || "qax");
             const tText = String((cur.inputs && cur.inputs.tabText) || "");
             autoPickBrowserThen("", (newBk) => startPickWith(newBk), bType, tText); // 无感拾取
           },
@@ -8757,8 +8772,10 @@ el.addEventListener("drop", (e) => {
         if (timer) { clearTimeout(timer); timer = null; }
         if (hoverPick && hoverPick.stop) { try { hoverPick.stop(); } catch(_){} hoverPick = null; }
         try { fc.cdpEvaluate('window.__lastDblClick = null'); } catch(_){}
-        try { fc.cdpEvaluate("if(window.__qaxHighlightDiv){document.body.removeChild(window.__qaxHighlightDiv);window.__qaxHighlightDiv=null;} if(window.__qaxMouseHandler){document.removeEventListener('mousemove',window.__qaxMouseHandler,true);window.__qaxMouseHandler=null;} if(window.__qaxDblHandler){document.removeEventListener('dblclick',window.__qaxDblHandler,true);window.__qaxDblHandler=null;}"); } catch(_){}
+        try { fc.cdpEvaluate("if(window.__qaxHighlightDiv){document.body.removeChild(window.__qaxHighlightDiv);window.__qaxHighlightDiv=null;} if(window.__qaxMouseHandler){document.removeEventListener('mousemove',window.__qaxMouseHandler,true);window.__qaxMouseHandler=null;} if(window.__qaxDblHandler){document.removeEventListener('dblclick',window.__qaxDblHandler,true);window.__qaxDblHandler=null;} if(window.__qaxClickBlocker){document.removeEventListener('click',window.__qaxClickBlocker,true);window.__qaxClickBlocker=null;} if(window.__qaxMouseDownBlocker){document.removeEventListener('mousedown',window.__qaxMouseDownBlocker,true);window.__qaxMouseDownBlocker=null;}"); } catch(_){}
         try { fc.cdpDisconnect(); } catch(_){}
+        // 恢复编辑器窗口
+        try { if (fc.winRestore) fc.winRestore(); } catch(_){}
         cancelPickGuard();
       };
       
@@ -8769,11 +8786,24 @@ el.addEventListener("drop", (e) => {
       showPickIndicator("双击拾取中... 在浏览器页面悬停+双击目标元素");
       pickGuard.active = true;
       
+      // 最小化编辑器窗口，让用户直接面对浏览器
+      try { if (fc.winMinimize) fc.winMinimize(); } catch(_){}
+      
       try {
-        // 1. 发现并连接浏览器
-        const d = await fc.cdpDiscover();
+        // 1. 发现并连接浏览器（优先用选中的浏览器）
+        const brPref = window._getBrPickPref ? window._getBrPickPref() : "auto";
+        const BR_PORTS = { "qax": 9223, "360": 9224 };
+        const preferredPort = BR_PORTS[brPref] || 0;
+        let d = null;
+        if (preferredPort) {
+          // 指定浏览器：直接用该端口连接
+          d = { ok: true, port: preferredPort };
+        } else {
+          // 自动模式：扫描发现
+          d = await fc.cdpDiscover();
+        }
         if (!d || !d.ok) {
-          toast("未发现 CDP 浏览器，请用 --remote-debugging-port=9223 启动", "err");
+          toast("未发现 CDP 浏览器，请用 --remote-debugging-port=9223/9224 启动", "err");
           cleanup();
           return;
         }
@@ -8784,23 +8814,17 @@ el.addEventListener("drop", (e) => {
           return;
         }
         
-        // 1.5 自动弹出浏览器窗口到前台
+        // 1.5 最大化浏览器窗口并弹出到前台（通过主进程 IPC 调 wmctrl）
         try {
           await fc.cdpEvaluate("window.focus();");
-          // 通过 xdotool 激活浏览器窗口
-          if (fc.cdpEvaluate) {
-            await fc.cdpEvaluate(`(function(){
-              var t = document.title || '';
-              return t;
-            })()`).then(function(r) {
-              if (r && r.ok && r.value) {
-                try {
-                  var os = require('os');
-                  var cp = require('child_process');
-                  cp.execSync('wmctrl -a ' + JSON.stringify(r.value), {timeout: 2000});
-                } catch(_){}
-              }
-            }).catch(()=>{});
+          const titleR = await fc.cdpEvaluate('(function(){ return document.title || ""; })()');
+          const bTitle = (titleR && titleR.value) || "";
+          if (bTitle && fc.wmctrlInvoke) {
+            // wmctrl -r 子串匹配窗口标题 → 最大化 + 前台
+            await fc.wmctrlInvoke([
+              'wmctrl -r ' + JSON.stringify(bTitle) + ' -b add,maximized_vert,maximized_horz',
+              'wmctrl -a ' + JSON.stringify(bTitle),
+            ]);
           }
         } catch(_){}
         
@@ -8812,46 +8836,79 @@ el.addEventListener("drop", (e) => {
           window.__qaxPickPos = null;
           
           // 创建高亮框 div
+          if(!document.body) return 'no-body';
           var hl = document.createElement('div');
           hl.id = '__qaxHighlightDiv';
           hl.style.cssText = 'position:fixed;z-index:2147483647;pointer-events:none;border:2px solid #2f81f7;background:rgba(47,129,247,0.15);border-radius:2px;box-shadow:0 0 8px rgba(47,129,247,0.4);display:none;';
           document.body.appendChild(hl);
           window.__qaxHighlightDiv = hl;
           
-          // 鼠标移动 → 高亮元素（用捕获阶段）
-          if(!window.__qaxMouseHandler){
-            window.__qaxMouseHandler = function(e) {
-              window.__qaxPickPos = {x:e.clientX, y:e.clientY};
-              var el = document.elementFromPoint(e.clientX, e.clientY);
-              if (el && window.__qaxHighlightDiv) {
-                var r = el.getBoundingClientRect();
-                window.__qaxHighlightDiv.style.display = 'block';
-                window.__qaxHighlightDiv.style.left = (r.left-2)+'px';
-                window.__qaxHighlightDiv.style.top = (r.top-2)+'px';
-                window.__qaxHighlightDiv.style.width = (r.width+4)+'px';
-                window.__qaxHighlightDiv.style.height = (r.height+4)+'px';
-              }
-            };
-            document.addEventListener('mousemove', window.__qaxMouseHandler, true);
-          }
+          // 先移除旧监听器（避免 if 守卫导致不注册）
+          if(window.__qaxMouseHandler){document.removeEventListener('mousemove',window.__qaxMouseHandler,true);}
+          if(window.__qaxDblHandler){document.removeEventListener('dblclick',window.__qaxDblHandler,true);}
+          if(window.__qaxClickBlocker){document.removeEventListener('click',window.__qaxClickBlocker,true);}
+          if(window.__qaxMouseDownBlocker){document.removeEventListener('mousedown',window.__qaxMouseDownBlocker,true);}
           
-          // 双击 → 记录位置
-          if(!window.__qaxDblHandler){
-            window.__qaxDblHandler = function(e) {
-              window.__lastDblClick = {x:e.clientX, y:e.clientY, ts:Date.now()};
-            };
-            document.addEventListener('dblclick', window.__qaxDblHandler, true);
-          }
+          // 鼠标移动 → 高亮元素（用捕获阶段）
+          window.__qaxMouseHandler = function(e) {
+            window.__qaxPickPos = {x:e.clientX, y:e.clientY};
+            var el = document.elementFromPoint(e.clientX, e.clientY);
+            if (el && window.__qaxHighlightDiv) {
+              var r = el.getBoundingClientRect();
+              window.__qaxHighlightDiv.style.display = 'block';
+              window.__qaxHighlightDiv.style.left = (r.left-2)+'px';
+              window.__qaxHighlightDiv.style.top = (r.top-2)+'px';
+              window.__qaxHighlightDiv.style.width = (r.width+4)+'px';
+              window.__qaxHighlightDiv.style.height = (r.height+4)+'px';
+            }
+          };
+          document.addEventListener('mousemove', window.__qaxMouseHandler, true);
+          
+          // 双击 → 记录位置 + 阻止跳转
+          window.__qaxDblHandler = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            window.__lastDblClick = {x:e.clientX, y:e.clientY, ts:Date.now()};
+          };
+          document.addEventListener('dblclick', window.__qaxDblHandler, true);
+          
+          // 拾取模式下阻止 click 默认行为（防止链接跳转/按钮触发）
+          window.__qaxClickBlocker = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+          };
+          document.addEventListener('click', window.__qaxClickBlocker, true);
+          
+          // 同时阻止 mousedown 的默认行为（防止 a 标签跳转）
+          window.__qaxMouseDownBlocker = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+          };
+          document.addEventListener('mousedown', window.__qaxMouseDownBlocker, true);
           
           return 'injected';
-        })()`).catch(()=>{});
+        })()`).catch(function(){});
         
-        // 3. 轮询双击事件
-        const checkDblClick = async () => {
+        // 3. 事件驱动等待双击（awaitPromise 零延迟，替代 200ms 轮询）
+        const waitDblClick = async () => {
           if (picked) { cleanup(); return; }
           try {
-            const r = await fc.cdpEvaluate('window.__lastDblClick || null');
-            if (r && r.ok && r.value && r.value !== 'null') {
+            const r = await fc.cdpEvaluate(`new Promise(function(resolve) {
+              if (window.__lastDblClick) { resolve(JSON.stringify(window.__lastDblClick)); return; }
+              var _orig = window.__qaxDblHandler;
+              window.__qaxDblHandler = function(e) {
+                if (_orig) _orig(e);
+                window.__lastDblClick = {x:e.clientX, y:e.clientY, ts:Date.now()};
+                resolve(JSON.stringify(window.__lastDblClick));
+              };
+              document.removeEventListener('dblclick', _orig, true);
+              document.addEventListener('dblclick', window.__qaxDblHandler, true);
+              // 30秒超时
+              setTimeout(function(){ resolve('timeout'); }, 30000);
+            })`);
+            if (r && r.ok && r.value && r.value !== 'timeout' && r.value !== 'null') {
               const pos = typeof r.value === 'string' ? JSON.parse(r.value) : r.value;
               if (pos && pos.x != null) {
                 picked = true;
@@ -8893,18 +8950,9 @@ el.addEventListener("drop", (e) => {
               }
             }
           } catch(e) {}
-          timer = setTimeout(checkDblClick, 200);
         };
         
-        // 超时保护
-        setTimeout(() => {
-          if (!picked) {
-            cleanup();
-            toast("双击拾取超时（30秒），已自动取消", "warn");
-          }
-        }, 30000);
-        
-        checkDblClick();
+        waitDblClick();
       } catch(e) {
         cleanup();
         toast("双击拾取失败: " + e.message, "err");
@@ -9297,6 +9345,15 @@ function elLibToDraft(entry) {
         setPickMode(sel.value);
         dom.propBody.querySelectorAll("[data-el-pickmode]").forEach((s) => { s.value = sel.value; });
         toast("拾取模式：" + PICK_MODES[sel.value], "ok");
+      };
+    });
+    dom.propBody.querySelectorAll("[data-el-browsel]").forEach((sel) => {
+      sel.value = (window._getBrPickPref ? window._getBrPickPref() : "auto");
+      sel.onchange = () => {
+        if (window._setBrPickPref) window._setBrPickPref(sel.value);
+        dom.propBody.querySelectorAll("[data-el-browsel]").forEach((s) => { s.value = sel.value; });
+        const names = { auto: "自动", qax: "奇安信", "360": "360安全浏览器" };
+        toast("拾取浏览器：" + (names[sel.value] || sel.value), "ok");
       };
     });
     dom.propBody.querySelectorAll("[data-el-edit]").forEach((btn) => {

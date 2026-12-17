@@ -59,7 +59,7 @@ function hash(p, algo) {
 
 function search(dir, pattern) {
   try {
-    const re = new RegExp(pattern.replace(/\./g, "\\.").replace(/\*/g, ".*").replace(/\?/g, "."), "i");
+    const re = new RegExp(pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, "."), "i");
     const results = [];
     const walk = (d) => {
       for (const f of fs.readdirSync(d, { withFileTypes: true })) {
@@ -79,22 +79,27 @@ function zip(src, dst) {
     const { execFileSync } = require("child_process");
     const zipPath = String(dst);
     if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
-    execFileSync("powershell", ["-NoProfile", "-Command",
-      `Compress-Archive -Path '${String(src).replace(/'/g, "''")}' -DestinationPath '${zipPath.replace(/'/g, "''")}' -Force`],
-      { timeout: 120000 });
-    return { ok: true, path: zipPath };
+    if (process.platform === "linux") {
+      execFileSync("zip", ["-r", zipPath, "."], { cwd: String(src), timeout: 30000 });
+    } else {
+      execFileSync("powershell", ["-Command", "Compress-Archive -Path '" + String(src) + "\\*' -DestinationPath '" + zipPath + "' -Force"], { timeout: 30000 });
+    }
+    return { ok: true, path: zipPath, size: fs.existsSync(zipPath) ? fs.statSync(zipPath).size : 0 };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
 /** unzip 解压 */
-function unzip(zipPath, dst) {
+function unzip(src, dst) {
   try {
     const { execFileSync } = require("child_process");
-    fs.mkdirSync(String(dst), { recursive: true });
-    execFileSync("powershell", ["-NoProfile", "-Command",
-      `Expand-Archive -Path '${String(zipPath).replace(/'/g, "''")}' -DestinationPath '${String(dst).replace(/'/g, "''")}' -Force`],
-      { timeout: 120000 });
-    return { ok: true, path: dst };
+    const outDir = String(dst);
+    if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
+    if (process.platform === "linux") {
+      execFileSync("unzip", ["-o", String(src), "-d", outDir], { timeout: 30000 });
+    } else {
+      execFileSync("powershell", ["-Command", "Expand-Archive -Path '" + String(src) + "' -DestinationPath '" + outDir + "' -Force"], { timeout: 30000 });
+    }
+    return { ok: true, path: outDir, files: fs.readdirSync(outDir).length };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
@@ -157,14 +162,18 @@ function iniRead(p, section, key) {
   try {
     const data = iniParse(fs.readFileSync(String(p), "utf8"));
     if (!section && !key) return { ok: true, data };
-    if (section && !key) return { ok: true, value: data[section] || {} };
-    return { ok: true, value: (data[section] || {})[key] ?? null };
+    if (key) {
+      const v = data[section] ? data[section][key] : undefined;
+      if (v === undefined) return { ok: false, error: "key not found" };
+      return { ok: true, value: v };
+    }
+    return { ok: true, section: data[section] || {} };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
 function iniWrite(p, section, key, value) {
   try {
-    const data = iniParse(fs.readFileSync(String(p), "utf8"));
+    const data = fs.existsSync(String(p)) ? iniParse(fs.readFileSync(String(p), "utf8")) : {};
     if (!data[section]) data[section] = {};
     data[section][key] = String(value);
     fs.writeFileSync(String(p), iniStringify(data), "utf8");
@@ -247,7 +256,7 @@ function csvStringify(rows, delimiter) {
       const s = String(cell ?? "");
       return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
     }).join(sep)
-  ).join("\r\n") + "\r\n";
+  ).join("\n") + "\n";
 }
 
 function csvRead(p, delimiter, hasHeader) {
@@ -285,43 +294,42 @@ function csvHeader(p, delimiter) {
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
-function csvFilterRows(p, conditions, delimiter) {
+function csvFilterRows(input, predicate, delimiter) {
   try {
-    const text = fs.readFileSync(String(p), "utf8");
-    const rows = csvParse(text, delimiter);
-    const headers = rows[0] || [];
-    const data = rows.slice(1);
-    // conditions: "col1=val1,col2>val2" 或 JSON [{col,op,val}]
-    let conds = [];
-    if (typeof conditions === "string" && conditions.trim().startsWith("[")) {
-      conds = JSON.parse(conditions);
-    } else if (typeof conditions === "string") {
-      conds = conditions.split(",").map((c) => {
-        const m = c.match(/^([^=<>!]+)(>=|<=|!=|>|<|=)(.*)$/);
-        return m ? { col: m[1].trim(), op: m[2], val: m[3].trim() } : { col: c.trim(), op: "=", val: "" };
-      });
-    } else if (Array.isArray(conditions)) {
-      conds = conditions;
+    let text;
+    if (fs.existsSync(String(input))) {
+      text = fs.readFileSync(String(input), "utf8");
+    } else {
+      text = String(input);
     }
-    const filtered = data.filter((row) => {
-      return conds.every((c) => {
-        const idx = headers.indexOf(c.col);
-        if (idx < 0) return true;
-        const cell = row[idx];
-        const v = c.val;
-        switch (c.op) {
-          case "=": case "==": return String(cell) === v;
-          case "!=": return String(cell) !== v;
-          case ">": return Number(cell) > Number(v);
-          case "<": return Number(cell) < Number(v);
-          case ">=": return Number(cell) >= Number(v);
-          case "<=": return Number(cell) <= Number(v);
-          case "contains": return String(cell).includes(v);
-          default: return String(cell) === v;
-        }
-      });
+    const parsed = csvParse(text, delimiter);
+    const headers = parsed[0];
+    const dataRows = parsed.slice(1);
+    const objs = dataRows.map(row => {
+      const o = {};
+      headers.forEach((h, i) => o[h] = row[i] || "");
+      return o;
     });
-    return { ok: true, headers, rows: filtered, count: filtered.length };
+    // 支持回调函数或对象条件
+    let filtered;
+    if (typeof predicate === "function") {
+      filtered = objs.filter(predicate);
+    } else {
+      const conds = Object.entries(predicate || {});
+      filtered = objs.filter(o => conds.every(([k, v]) => {
+        if (v && typeof v === "object") {
+          if (v.$gt != null && !(parseFloat(o[k]) > parseFloat(v.$gt))) return false;
+          if (v.$lt != null && !(parseFloat(o[k]) < parseFloat(v.$lt))) return false;
+          if (v.$eq != null && String(o[k]) !== String(v.$eq)) return false;
+          if (v.$ne != null && String(o[k]) === String(v.$ne)) return false;
+          if (v.$contains != null && String(o[k]).indexOf(String(v.$contains)) < 0) return false;
+          return true;
+        }
+        return String(o[k]) === String(v);
+      }));
+    }
+    const outRows = [headers, ...filtered.map(o => headers.map(h => o[h] || ""))];
+    return { ok: true, headers, rows: outRows.slice(1), count: filtered.length, csv: csvStringify(outRows, delimiter) };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
@@ -345,36 +353,42 @@ function csvSort(p, column, order, delimiter) {
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
-function csvToExcel(csvPath, xlsxPath, delimiter) {
+async function csvToExcel(csvPath, xlsxPath, delimiter) {
   try {
     const text = fs.readFileSync(String(csvPath), "utf8");
     const rows = csvParse(text, delimiter);
-    const ExcelEngine = require("./excel-engine.js");
+    const { ExcelEngine } = require("./excel-engine.js");
     const wbName = "csvwb_" + Date.now();
-    const r = ExcelEngine.open("", wbName);
+    const r = await ExcelEngine.open("", wbName);
     if (!r.ok) return { ok: false, error: r.error };
-    const wr = ExcelEngine.writeRows(wbName, "Sheet1", rows, "A1", true, null);
+    const wr = await ExcelEngine.writeRows(wbName, "Sheet1", rows, "A1", true, null);
     if (!wr.ok) return { ok: false, error: wr.error };
-    const sv = ExcelEngine.save(wbName, xlsxPath);
+    const sv = await ExcelEngine.save(wbName, xlsxPath);
     if (!sv.ok) return { ok: false, error: sv.error };
-    ExcelEngine.close(wbName);
+    await ExcelEngine.close(wbName);
     return { ok: true, path: xlsxPath, rows: rows.length };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
-function csvFromExcel(xlsxPath, csvPath, sheetName, delimiter) {
+async function csvFromExcel(xlsxPath, csvPath, sheetName, delimiter) {
   try {
-    const ExcelEngine = require("./excel-engine.js");
+    const { ExcelEngine } = require("./excel-engine.js");
     const wbName = "csvwb_" + Date.now();
-    const r = ExcelEngine.open(xlsxPath, wbName);
+    const r = await ExcelEngine.open(xlsxPath, wbName);
     if (!r.ok) return { ok: false, error: r.error };
-    const rr = ExcelEngine.readRows(wbName, sheetName || "Sheet1", "A1:ZZ10000");
+    const rr = await ExcelEngine.readRows(wbName, sheetName || "Sheet1");
     if (!rr.ok) return { ok: false, error: rr.error };
-    const rows = rr.rows || [];
+    let rows = rr.rows || [];
+    // readRows 返回对象数组 [{col1:val,...}] → 转为数组数组
+    if (rows.length > 0 && !Array.isArray(rows[0])) {
+      const headers = Object.keys(rows[0]);
+      rows = [headers, ...rows.map(o => headers.map(h => o[h] ?? ""))];
+    }
     const text = csvStringify(rows, delimiter);
-    fs.writeFileSync(String(csvPath), text, "utf8");
-    ExcelEngine.close(wbName);
-    return { ok: true, path: csvPath, rows: rows.length };
+    const outPath = csvPath || String(xlsxPath).replace(/\.xlsx?$/i, ".csv");
+    fs.writeFileSync(String(outPath), text, "utf8");
+    await ExcelEngine.close(wbName);
+    return { ok: true, path: outPath, rows: rows.length };
   } catch (e) { return { ok: false, error: e.message }; }
 }
 
