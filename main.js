@@ -10481,37 +10481,37 @@ if (commandId === "vehicle.ai.detectDamage") {
       if (commandId === "vehicle.local.plate") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = await VE.recognizePlate(vi.path);
-        return { ok: r.ok, detail: r.ok ? "车牌OCR："+r.plate : r.error, vars: r.ok ? { [V("var","plate")]: r.plate } : undefined };
+        return r.ok ? { ok: true, detail: "车牌OCR："+r.plate, vars: { [V("var","plate")]: r.plate } } : { ok: false, error: r.error || "OCR 未识别到车牌" };
       }
       if (commandId === "vehicle.local.brand") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.matchBrand(vi.path);
-        return { ok: r.ok, detail: r.ok ? "车标匹配："+(r.brand||r.error) : r.error, vars: r.ok ? { [V("var","brand")]: r.brand } : undefined };
+        return r.ok ? { ok: true, detail: "车标匹配："+(r.brand||""), vars: { [V("var","brand")]: r.brand } } : { ok: false, error: r.error || "车标匹配失败" };
       }
       if (commandId === "vehicle.local.color") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.analyzeColor(vi.path);
-        return { ok: r.ok, detail: r.ok ? "颜色分析："+r.color : r.error, vars: r.ok ? { [V("var","color")]: r.color } : undefined };
+        return r.ok ? { ok: true, detail: "颜色分析："+r.color, vars: { [V("var","color")]: r.color } } : { ok: false, error: r.error || "颜色分析失败" };
       }
       if (commandId === "vehicle.local.isPanoramic") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.detectPanoramic(vi.path);
-        return { ok: r.ok, detail: r.ok ? "全景检测："+(r.isPanoramic?"是":"否") : r.error, vars: r.ok ? { [V("var","isPanoramic")]: r.isPanoramic } : undefined };
+        return r.ok ? { ok: true, detail: "全景检测："+(r.isPanoramic?"是":"否"), vars: { [V("var","isPanoramic")]: r.isPanoramic } } : { ok: false, error: r.error || "全景检测失败" };
       }
       if (commandId === "vehicle.local.is45Degree") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.detect45Degree(vi.path);
-        return { ok: r.ok, detail: r.ok ? "45°检测："+(r.is45Degree?"是":"否") : r.error, vars: r.ok ? { [V("var","is45Degree")]: r.is45Degree } : undefined };
+        return r.ok ? { ok: true, detail: "45°检测："+(r.is45Degree?"是":"否"), vars: { [V("var","is45Degree")]: r.is45Degree } } : { ok: false, error: r.error || "45°检测失败" };
       }
       if (commandId === "vehicle.local.detectMod") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.detectModification(vi.path);
-        return { ok: r.ok, detail: r.ok ? "改装检测："+(r.hasModification?"有":"无") : r.error, vars: r.ok ? { [V("var","hasModification")]: r.hasModification } : undefined };
+        return r.ok ? { ok: true, detail: "改装检测："+(r.hasModification?"有":"无"), vars: { [V("var","hasModification")]: r.hasModification } } : { ok: false, error: r.error || "改装检测失败" };
       }
       if (commandId === "vehicle.local.detectDamage") {
         const vi = await _lvImg("image"); if (!vi.ok) return vi;
         const r = VE.detectDamage(vi.path);
-        return { ok: r.ok, detail: r.ok ? "损伤检测："+(r.hasDamage?"有":"无") : r.error, vars: r.ok ? { [V("damageVar","hasDamage")]: r.hasDamage, [V("descVar","damageDesc")]: r.damageDesc } : undefined };
+        return r.ok ? { ok: true, detail: "损伤检测："+(r.hasDamage?"有":"无"), vars: { [V("damageVar","hasDamage")]: r.hasDamage, [V("descVar","damageDesc")]: r.damageDesc } } : { ok: false, error: r.error || "损伤检测失败" };
       }
     }
     // ═══════════ 图片物品尺寸测量（measure.*）═══════════
