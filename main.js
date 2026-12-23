@@ -7372,6 +7372,11 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
     case "browser.waitUrl": {
       const pattern = String(V("pattern", "")).trim();
       const timeoutSec = Number(V("timeout", 30)) || 30;
+      // pattern 为 .* 或空 → 匹配任意 URL，无需轮询
+      if (!pattern || pattern === ".*" || pattern === "^.*$") {
+        const r0 = await cdpEval("window.location.href", bKey, 5000);
+        return { ok: true, detail: `URL 已匹配 ${pattern}: ${r0 && r0.value || "unknown"}`, vars: { pageUrl: r0 && r0.value || "" } };
+      }
       const t0 = Date.now();
       while (Date.now() - t0 < timeoutSec * 1000) {
         const r = await cdpEval("window.location.href", bKey, 5000);
@@ -7636,7 +7641,7 @@ async function rpaExecCore(commandId, inputs, vars, V, bKey, timeoutMs) {
           val = m ? (val[m[1]] || [])[parseInt(m[2], 10)] : val[k];
         }
       }
-      return { ok: true, detail: `parse${pth ? " ." + pth : ""} → ${JSON.stringify(val).slice(0, 40)}`, vars: { [varName]: val } };
+      return { ok: true, detail: `parse${pth ? " ." + pth : ""} → ${String(JSON.stringify(val) ?? "undefined").slice(0, 40)}`, vars: { [varName]: val } };
     }
     case "data.regex": {
       const src = String(V("source", "") ?? "");
@@ -16012,10 +16017,9 @@ ipcMain.handle("ext:listTabs", async () => {
 /** 本机常见浏览器探测（扩展管理界面卡片） */
 ipcMain.handle("ext:browsers", async () => {
   const kinds = [
-    { kind: "edge", name: "Microsoft Edge", exe: findBrowserExe("edge"), proc: "msedge.exe", page: "edge://extensions" },
-    { kind: "chrome", name: "Google Chrome", exe: findBrowserExe("chrome"), proc: "chrome.exe", page: "chrome://extensions" },
-    { kind: "360", name: "360安全浏览器", exe: findBrowserExe("360"), proc: "360chrome", page: "chrome://extensions" },
     { kind: "qax", name: "奇安信可信浏览器", exe: findBrowserExe("qax"), proc: "qaxbrowser", page: "chrome://extensions" },
+    { kind: "360", name: "360安全浏览器", exe: findBrowserExe("360"), proc: "360chrome", page: "se://extensions/" },
+    { kind: "chromium", name: "Chromium 通用浏览器", exe: findBrowserExe("chrome"), proc: "chromium", page: "chrome://extensions" },
   ];
   const items = [];
   for (const k of kinds) {
@@ -16127,7 +16131,8 @@ ipcMain.handle("agent:listOnline", async () => {
 ipcMain.handle("ext:openExtPage", async (_e, payload) => {
   const kind = (payload && payload.kind) === "chrome" ? "chrome" : "edge";
   const exe = findBrowserExe(kind);
-  const page = kind === "chrome" ? "chrome://extensions" : "edge://extensions";
+  const pages = { qax: "chrome://extensions/", "360": "se://extensions/", chromium: "chrome://extensions/", firefox: "about:debugging#/runtime/this-firefox" };
+  const page = pages[kind] || "chrome://extensions/";
   if (!exe) return { ok: false, error: "未找到浏览器" };
   try {
     const child = spawn(exe, [page], { detached: true, stdio: "ignore" });
@@ -16142,13 +16147,37 @@ ipcMain.handle("ext:openExtPage", async (_e, payload) => {
 /* ── 扩展安装包导出（1.12.98）：Chrome/Edge/360 crx+zip · Firefox xpi · Java 组件包 ── */
 const ExtPkg = require("./ext-pkg.js");
 
+ipcMain.handle("ext:checkStatus", async () => {
+  try {
+    const results = {};
+    const browsers = [
+      { kind: "qax", name: "奇安信可信浏览器", exe: findBrowserExe("qax") },
+      { kind: "browser360", name: "360安全浏览器", exe: findBrowserExe("360") },
+      { kind: "firefox", name: "Firefox", exe: findBrowserExe("firefox") },
+    ];
+    for (const b of browsers) {
+      let extInstalled = false;
+      // 通过 CDP targets 检测扩展是否已加载
+      try {
+        for (let p = 9222; p <= 9299; p++) {
+          const list = await fetchJson(`http://127.0.0.1:${p}/json`);
+          const hasExt = (list || []).some(t => (t.url || "").startsWith("chrome-extension://"));
+          if (hasExt) { extInstalled = true; break; }
+        }
+      } catch (_) {}
+      results[b.kind] = { name: b.name, installed: !!b.exe, exe: b.exe || "", extInstalled };
+    }
+    results.java = { name: "Java 组件", installed: false, exe: "", extInstalled: false };
+    return { ok: true, results };
+  } catch (e) { return { ok: false, error: e.message }; }
+});
 ipcMain.handle("ext:pkgGuides", () => {
   return { ok: true, guides: ExtPkg.GUIDES };
 });
 
 ipcMain.handle("ext:pkgExport", async (_e, payload) => {
   const p = payload || {};
-  const kind = String(p.kind || "chrome"); // chrome | edge | browser360 | firefox | java
+  const kind = String(p.kind || "chromium"); // qax | browser360 | chromium | firefox | java
   try {
     // 1.12.99：导出为【安装文件夹】（crx+zip+说明三件）——避免拿 .crx 去「加载已解压」报「清单文件丢失」
     const r = await dialog.showOpenDialog(win || BrowserWindow.getAllWindows()[0], {

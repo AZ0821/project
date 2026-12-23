@@ -204,6 +204,7 @@ contextBridge.exposeInMainWorld("flowcraft", {
   agentStartHeartbeat: () => ipcRenderer.invoke("agent:startHeartbeat"),
   agentStopHeartbeat: () => ipcRenderer.invoke("agent:stopHeartbeat"),
   agentListOnline: () => ipcRenderer.invoke("agent:listOnline"),
+  extCheckStatus: () => ipcRenderer.invoke("ext:checkStatus"),
   extPkgGuides: () => ipcRenderer.invoke("ext:pkgGuides"),
   extPkgExport: (payload) => ipcRenderer.invoke("ext:pkgExport", payload || {}),
   aiFlowGenerate: (payload) => ipcRenderer.invoke("ai:flowGenerate", payload || {}),

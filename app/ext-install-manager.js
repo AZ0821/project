@@ -34,6 +34,7 @@
       note: "",
       noteType: "ok",
       guides: {},
+      envResults: {},
     };
 
     function close() {
@@ -52,12 +53,46 @@
         const g = await fc.extPkgGuides();
         if (g && g.ok) st.guides = g.guides || {};
       } catch (_) {}
+      // 环境自检：检测各浏览器扩展安装状态
+      try {
+        if (fc.extCheckStatus) {
+          const cs = await fc.extCheckStatus();
+          if (cs && cs.ok) st.envResults = cs.results || {};
+        }
+      } catch (_) {}
     }
 
     function statusDot() {
       return st.connected
         ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok,#3fb950);margin-right:6px"></span><b style="color:var(--ok,#3fb950)">扩展桥已连接</b>`
         : `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--err,#d94f4f);margin-right:6px"></span><b style="color:var(--err,#d94f4f)">未连接</b><span class="sw-muted" style="margin-left:8px">请先安装扩展并刷新网页</span>`;
+    }
+
+    function envCheckPanel() {
+      var results = st.envResults || {};
+      var keys = Object.keys(results);
+      if (!keys.length) return "";
+      var rows = keys.map(function(k) {
+        var r = results[k];
+        var dot = r.installed
+          ? (r.extInstalled
+              ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok,#3fb950);margin-right:6px"></span>'
+              : '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn,#d29922);margin-right:6px"></span>')
+          : '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--text-muted,#8b949e);margin-right:6px"></span>';
+        var status = r.installed
+          ? (r.extInstalled ? '<span style="color:var(--ok,#3fb950)">扩展已安装</span>' : '<span style="color:var(--warn,#d29922)">已安装 · 扩展未装</span>')
+          : '<span style="color:var(--text-muted,#8b949e)">未安装</span>';
+        var btn = r.installed && !r.extInstalled
+          ? '<button class="btn sm" data-x="guide" data-kind="' + k + '" style="font-size:10px;padding:2px 6px">立即安装</button>'
+          : '';
+        return '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px">'
+          + dot + '<span style="min-width:120px">' + esc(r.name) + '</span>'
+          + status + '<span style="flex:1"></span>' + btn + '</div>';
+      }).join("");
+      return '<div style="border:1px solid var(--border,#30363d);border-radius:10px;padding:14px 16px;margin-bottom:12px">'
+        + '<div style="font-size:12px;font-weight:700;margin-bottom:10px">⓪ 环境自检</div>'
+        + '<div class="sw-muted" style="font-size:11px;margin-bottom:8px">自动检测浏览器和扩展安装状态</div>'
+        + rows + '</div>';
     }
 
     function view() {
@@ -71,19 +106,21 @@
             <div class="sw-row" style="margin-bottom:14px">
               ${statusDot()}
             </div>
+            ${envCheckPanel()}
             ${st.note ? `<div class="sw-row" style="margin-bottom:10px"><span style="color:${st.noteType === "ok" ? "var(--ok,#3fb950)" : "var(--err,#d94f4f)"};font-size:12px">${esc(st.note)}</span></div>` : ""}
 
             <div style="border:1px solid var(--border,#30363d);border-radius:10px;padding:14px 16px;margin-bottom:12px">
               <div style="font-size:12px;font-weight:700;margin-bottom:10px">① 导出安装包</div>
               <div class="sw-muted" style="font-size:11px;margin-bottom:10px">选择浏览器 → 选择保存目录 → 生成安装文件夹（含安装说明）</div>
               <div class="sw-row" style="margin:0">
-                <button class="btn primary sm" data-x="export" data-kind="edge" ${st.busy ? "disabled" : ""}>Edge</button>
-                <button class="btn primary sm" data-x="export" data-kind="chrome" ${st.busy ? "disabled" : ""}>Chrome</button>
-                <button class="btn sm" data-x="export" data-kind="firefox" ${st.busy ? "disabled" : ""}>Firefox</button>
-                <button class="btn sm" data-x="export" data-kind="java" ${st.busy ? "disabled" : ""}>Java 组件包</button>
+                <button class="btn primary sm" data-x="export" data-kind="qax" ${st.busy ? "disabled" : ""}>🖥 奇安信</button>
+                <button class="btn primary sm" data-x="export" data-kind="browser360" ${st.busy ? "disabled" : ""}>🖥 360安全浏览器</button>
+                <button class="btn sm" data-x="export" data-kind="chromium" ${st.busy ? "disabled" : ""}>🌐 通用Chromium</button>
+                <button class="btn sm" data-x="export" data-kind="firefox" ${st.busy ? "disabled" : ""}>🦊 Firefox</button>
+                <button class="btn sm" data-x="export" data-kind="java" ${st.busy ? "disabled" : ""}>☕ Java 组件包</button>
               </div>
               <div class="sw-muted" style="font-size:11px;margin-top:8px">
-                Chrome/Edge 导出 <b>.crx + .zip + 安装说明.txt</b>（解压 zip 后「加载已解压」或拖入 .crx）<br>
+                奇安信/360/通用Chromium 导出 <b>.crx + .zip + 安装说明.txt</b>（解压 zip 后「加载已解压」或拖入 .crx）<br>
                 Firefox 导出 <b>.xpi</b>（拖入 about:addons）· Java 导出 Access Bridge 组件包
               </div>
             </div>
@@ -91,11 +128,14 @@
             <div style="border:1px solid var(--border,#30363d);border-radius:10px;padding:14px 16px;margin-bottom:12px">
               <div style="font-size:12px;font-weight:700;margin-bottom:10px">② 安装指引</div>
               <div class="sw-row" style="margin:0">
-                <button class="btn sm" data-x="guide" data-kind="edge">📖 Edge 安装说明</button>
-                <button class="btn sm" data-x="guide" data-kind="chrome">📖 Chrome 安装说明</button>
-                <button class="btn sm" data-x="guide" data-kind="firefox">📖 Firefox 安装说明</button>
-                <button class="btn sm" data-x="openExtPage" data-kind="edge">🔧 打开 Edge 扩展页</button>
-                <button class="btn sm" data-x="openExtPage" data-kind="chrome">🔧 打开 Chrome 扩展页</button>
+                <button class="btn sm" data-x="guide" data-kind="qax">📖 奇安信安装说明</button>
+                <button class="btn sm" data-x="guide" data-kind="browser360">📖 360安装说明</button>
+                <button class="btn sm" data-x="guide" data-kind="chromium">📖 通用Chromium说明</button>
+                <button class="btn sm" data-x="guide" data-kind="firefox">📖 Firefox安装说明</button>
+              </div>
+              <div class="sw-row" style="margin:8px 0 0">
+                <button class="btn sm" data-x="openExtPage" data-kind="qax">🔧 打开奇安信扩展页</button>
+                <button class="btn sm" data-x="openExtPage" data-kind="browser360">🔧 打开360扩展页</button>
               </div>
             </div>
 

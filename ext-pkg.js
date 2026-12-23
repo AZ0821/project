@@ -95,9 +95,9 @@ function findLocalJab() {
 /** 一键导出安装文件夹：<targetDir>/<包名>/ 内含 crx+zip+安装说明.txt（用户不会再拿 crx 去「加载已解压」） */
 function exportBundle(kind, targetDir, pemPath) {
   const names = {
-    chrome: "CYAgent浏览器桥-Chrome",
-    edge: "CYAgent浏览器桥-Edge",
+    qax: "CYAgent浏览器桥-奇安信可信浏览器",
     browser360: "CYAgent浏览器桥-360安全浏览器",
+    chromium: "CYAgent浏览器桥-Chromium通用版",
     firefox: "CYAgent浏览器桥-Firefox",
     java: "CYAgent-Java组件包",
   };
@@ -131,29 +131,30 @@ function exportBundle(kind, targetDir, pemPath) {
 
 /** 安装说明（分浏览器） */
 const GUIDES = {
-  chrome: [
+  qax: [
     "1. 本文件夹内：.crx（拖入安装）与 .zip（解压后加载）二选一",
-    "2. 打开 chrome://extensions，右上角开启「开发者模式」",
-    "3a. 【推荐】把 .crx 文件拖进扩展页 → 点「添加扩展程序」；或",
-    "3b. 把 .zip 解压成文件夹 → 点「加载已解压的扩展程序」选【那个解压出来的文件夹】",
-    "4. 看到「CYAgent 浏览器桥」即完成——永久有效，重启不丢",
+    "2. 打开奇安信可信浏览器，地址栏输入 chrome://extensions/",
+    "3. 右上角开启「开发者模式」",
+    "4a. 【推荐】把 .crx 文件拖进扩展页 → 点「添加扩展程序」；或",
+    "4b. 把 .zip 解压成文件夹 → 点「加载已解压的扩展程序」选【解压后的文件夹】",
+    "5. 看到「CYAgent 浏览器桥」即完成——永久有效，重启不丢",
     "⚠ 报「清单文件丢失或不可读取」＝ 选错了对象：必须选解压后的文件夹（内有 manifest.json）",
-  ],
-  edge: [
-    "1. 本文件夹内：.crx（拖入安装）与 .zip（解压后加载）二选一",
-    "2. 打开 edge://extensions，右上角开启「开发人员模式」",
-    "3a. 【推荐】把 .crx 文件拖进扩展页 → 点「加载」；或",
-    "3b. 把 .zip 解压成文件夹 → 点「加载解压缩的扩展」选【那个解压出来的文件夹】",
-    "4. 看到「CYAgent 浏览器桥」即完成——永久有效，重启不丢",
-    "⚠ 报「清单文件丢失或不可读取」＝ 选错了对象：必须选解压后的文件夹（内有 manifest.json），",
-    "   而不是 .crx/.zip 文件本身、也不是装着它们的父目录",
   ],
   browser360: [
     "1. 本文件夹内：.crx（拖入安装）与 .zip（解压后加载）二选一",
-    "2. 切换到【极速模式】（Chromium 内核；兼容/IE 模式不支持扩展）",
+    "2. 确保浏览器处于【极速模式】（Chromium 内核；兼容/IE 模式不支持扩展）",
     "3. 打开扩展页（地址栏输入 se://extensions/）开启「开发者模式」",
-    "4. 【推荐】拖入 .crx；或解压 .zip 后「加载已解压」选【解压出的文件夹】",
+    "4a. 【推荐】把 .crx 文件拖进扩展页安装；或",
+    "4b. 解压 .zip 后「加载已解压」选【解压出的文件夹】",
+    "5. 看到「CYAgent 浏览器桥」即完成——永久有效，重启不丢",
     "⚠ 报「清单文件丢失或不可读取」＝ 选错对象：要选解压后的文件夹（内有 manifest.json）",
+  ],
+  chromium: [
+    "1. 本文件夹内：.crx（拖入安装）与 .zip（解压后加载）二选一",
+    "2. 打开浏览器扩展页（通常为 chrome://extensions/），开启「开发者模式」",
+    "3. 【推荐】把 .crx 文件拖进扩展页安装；或解压 .zip 后「加载已解压」选【解压出的文件夹】",
+    "4. 看到「CYAgent 浏览器桥」即完成",
+    "⚠ 适用于所有 Chromium 内核浏览器（奇安信/360/百分/紫鸟等）",
   ],
   firefox: [
     "1. 下载 Firefox 安装包（.xpi）",

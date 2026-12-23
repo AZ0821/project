@@ -4655,7 +4655,7 @@ el.addEventListener("drop", (e) => {
         { label: "关闭", value: "close" },
       ]);
     if (v === "guide") {
-      if (global.ExtInstallManager) ExtInstallManager.open({});
+      if (window.ExtInstallManager) window.ExtInstallManager.open({});
     }
     return v;
   }
@@ -10252,7 +10252,7 @@ function elLibToDraft(entry) {
     // 桌面端菜单「视图 → 浏览器扩展管理」
     if (window.flowcraft && typeof window.flowcraft.onShowExtManager === "function") {
       window.flowcraft.onShowExtManager(() => {
-        if (global.ExtInstallManager) ExtInstallManager.open({});
+        if (window.ExtInstallManager) window.ExtInstallManager.open({});
       });
     }
     // 桌面端菜单「帮助 → 授权管理」
@@ -10512,7 +10512,34 @@ function elLibToDraft(entry) {
     toast("工程已导出为 JSON");
   }
 
-  function runFlow() {
+  /** 流程执行前环境自检（实在智能模式）：检测浏览器扩展，缺失时引导安装 */
+  async function preRunEnvCheck() {
+    try {
+      const fc = window.flowcraft;
+      if (!fc || !fc.extCheckStatus) return true;
+      const r = await fc.extCheckStatus();
+      if (!r || !r.ok) return true;
+      const missing = Object.entries(r.results || {}).filter(([, v]) => v.installed && !v.extInstalled);
+      if (missing.length === 0) return true;
+      const names = missing.map(([, v]) => v.name).join("、");
+      const choice = await showChoice("缺少浏览器扩展",
+        `检测到 ${names} 未安装「CYAgent 浏览器桥」扩展。\n\n` +
+        "「自动拾取/浏览器操作」功能需要此扩展。\n\n" +
+        "是否现在安装？（约 1 分钟）",
+        [
+          { label: "立即安装", value: "install", primary: true },
+          { label: "跳过，继续执行", value: "skip" },
+          { label: "取消执行", value: "cancel" },
+        ]);
+      if (choice === "install") { if (window.ExtInstallManager) window.ExtInstallManager.open({}); return false; }
+      return choice === "skip";
+    } catch (_) { return true; }
+  }
+
+  async function runFlow() {
+    // 环境自检：浏览器扩展缺失时引导安装
+    const canRun = await preRunEnvCheck();
+    if (!canRun) return;
     // 快速模拟运行（不进断点）——清空临时断点对比；直接跑调试引擎无断点版本
     if (global.RpaDebug && RpaDebug.isRunning()) {
       RpaDebug.stop();
@@ -10944,7 +10971,7 @@ function elLibToDraft(entry) {
     // 浏览器扩展管理入口（命令面板顶栏常驻）
     const extInstBtn = document.querySelector("#btn-ext-install");
     if (extInstBtn) extInstBtn.onclick = () => {
-      if (global.ExtInstallManager) ExtInstallManager.open({});
+      if (window.ExtInstallManager) window.ExtInstallManager.open({});
     };
     // 大模型页签顶部：模型接口配置入口
     const lbar = document.querySelector("#llm-cfg-bar");
