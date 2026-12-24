@@ -181,14 +181,21 @@
             st.busy = false;
             render();
           } else if (x === "guide") {
-            const g = st.guides[kind] || st.guides[kind === "edge" ? "chrome" : kind];
+            const g = st.guides[kind] || st.guides[kind === "browser360" ? "browser360" : kind];
             if (g) {
-              const w = window.open("", "_blank", "width=600,height=500");
-              if (w) {
-                w.document.title = `安装说明 · ${kind}`;
-                w.document.body.style.cssText = "font:13px/1.7 system-ui,sans-serif;padding:24px;white-space:pre-wrap";
-                w.document.body.textContent = typeof g === "string" ? g : JSON.stringify(g, null, 2);
-              }
+              // 用应用内模态弹窗显示安装说明（Electron 下 window.open 被拦截）
+              const text = Array.isArray(g) ? g.join("\n") : String(g);
+              const mask = document.createElement("div");
+              mask.style.cssText = "position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center";
+              const box = document.createElement("div");
+              box.style.cssText = "background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;padding:18px 20px;min-width:360px;max-width:560px;max-height:70vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.35)";
+              box.innerHTML = '<div style="font-size:14px;font-weight:600;margin-bottom:10px">\ud83d\udcd6 安装说明 · ' + esc(kind) + '</div>'
+                + '<div style="font-size:12px;line-height:1.8;white-space:pre-wrap;color:var(--text)">' + esc(text) + '</div>'
+                + '<div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" data-close="1">关闭</button></div>';
+              mask.appendChild(box);
+              document.body.appendChild(mask);
+              box.querySelector("[data-close]").onclick = () => mask.remove();
+              mask.onclick = (e) => { if (e.target === mask) mask.remove(); };
             } else {
               st.note = "无该浏览器安装说明";
               st.noteType = "err";
