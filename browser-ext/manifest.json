@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "CYAgent 浏览器桥",
+  "version": "1.1.0",
+  "description": "CYAgent RPA 浏览器自动化桥接扩展",
+  "permissions": ["tabs", "activeTab", "storage", "<all_urls>"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "CYAgent 浏览器桥"
+  }
+}
